@@ -1,0 +1,9 @@
+---
+// The theme chosen last (ThemeSwitch.astro), in the head: before anything is painted.
+---
+
+<script is:inline>
+	try {
+		if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+	} catch {}
+</script>
