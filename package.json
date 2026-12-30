@@ -1,7 +1,7 @@
 {
 	"name": "radiokociamuzyka.github.io",
 	"type": "module",
-	"version": "0.7.0",
+	"version": "0.7.48",
 	"private": true,
 	"license": "CC-BY-NC-SA-4.0",
 	"engines": {
@@ -26,6 +26,7 @@
 		"browserfs": "^1.4.3",
 		"bulma": "^1.0.4",
 		"octokit": "^5.0.5",
+		"RKM_public": "github:radiokociamuzyka/.github",
 		"three": "^0.185.1",
 		"vue": "^3.5.39"
 	},
