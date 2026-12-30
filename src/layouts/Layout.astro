@@ -5,6 +5,8 @@ import Footer from "../components/Footer.astro";
 import Topnavs from "../components/topnavs.astro";
 import { github } from "../lib/github";
 
+const { ascii = false } = Astro.props as { ascii?: boolean };
+
 const orgInfo = await github.request("GET /orgs/{org}", {
 	org: "radiokociamuzyka",
 });
@@ -27,7 +29,7 @@ const orgInfo = await github.request("GET /orgs/{org}", {
 		</script>
 	</head>
 	<body>
-		<CatBackground />
+		<CatBackground ascii={ascii} />
 		<Topnavs></Topnavs>
 		<slot />
 		<Footer />
