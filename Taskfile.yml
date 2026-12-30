@@ -19,6 +19,7 @@ tasks:
 
   dev:
     desc: the site with live reload, http://localhost:4321
+    dotenv: [".env"]
     cmds:
       - npm run dev
 
@@ -39,6 +40,7 @@ tasks:
 
   build:
     desc: the static site into dist/ (reads the GitHub API, needs network)
+    dotenv: [".env"]
     cmds:
       - npm run build
 
