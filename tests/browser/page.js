@@ -7,7 +7,7 @@ export { expect };
 const notice = (language) =>
 	readFileSync(
 		new URL(
-			`../../node_modules/RKM_public/locales/notice.${language}.md`,
+			`../../node_modules/@rkm/on-air/locales/notice.${language}.md`,
 			import.meta.url,
 		),
 		"utf8",

@@ -43,9 +43,10 @@ Here:
 
 - [x] What it holds and who is a member (Q4)
 - [x] Nothing of it on this site (Q9)
-- [ ] The first draft of the contact book: a manifest per member, places, tunnels
-- [ ] Better names for `RKM_public` and `RKM_private` (PP1)
-- [ ] Terms of use, privacy policy and the agreement of a member
+- [x] The first draft of the contact book: a manifest per member, places, tunnels
+- [x] `@rkm/on-air` and `@rkm/off-air`, the shared repositories as packages (PP1)
+- [ ] In `radiokociamuzyka/.github`: terms of use, privacy policy, the agreement of a member, legal and
+  copyright notices, the claim of the branding, drafts of CLAs (Q5)
 - [ ] `radiokociamuzyka/.github-private`, its data refreshed daily
 
 ## Phase 4: rescued from the maker space site
@@ -61,7 +62,7 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] The old frontend brought in file by file (`dev/Sett`), sorted into changes
 - [x] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package (#55)
 - [x] Links that lead nowhere closed (#56), until Q8 is answered
-- [x] `add-languages`: English and Polish, the words from `RKM_public` (#59)
+- [x] `add-languages`: English and Polish, the words from `@rkm/on-air` (#59)
 - [x] `add-entrance-gate`: the emoji cloud and a notice on the first visit (#60)
 - [x] `add-place-icons`: pixelated icons of the collective's other places (#61), more of them with Q6
 - [x] `add-offline`: visited pages without a network (#62)
