@@ -31,7 +31,7 @@ In `radiokociamuzyka/.github`:
 Here:
 
 - [x] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
-- [ ] Repositories and activity shown from that JSON
+- [x] Repositories and activity shown from that JSON
 
 ## Phase 3: the members' share
 
@@ -46,6 +46,6 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] OpenSpec adopted, the plan of the rescue
 - [x] `add-theme-switch`: light and dark, remembered
 - [x] `add-menu`: the burger opens a menu written as data
-- [ ] `add-repository-panel`: the organization's repositories, filtered and searched, with figures
+- [x] `add-repository-panel`: the organization's repositories, filtered and searched, with figures
 - [ ] `add-ascii-cat`: the cat in letters on the 404 page
 - [ ] The rest of the plan, each when it is taken
