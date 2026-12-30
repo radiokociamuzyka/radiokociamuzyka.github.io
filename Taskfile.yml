@@ -1,0 +1,58 @@
+# https://taskfile.dev - the procedures of radiokociamuzyka.github.io
+version: "3"
+
+includes:
+  devlog:
+    taskfile: docs/devlog/Taskfile.yml
+    dir: docs/devlog
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: dependencies from the lockfile, and the git hooks
+    cmds:
+      - npm ci
+
+  dev:
+    desc: the site with live reload, http://localhost:4321
+    cmds:
+      - npm run dev
+
+  check:
+    desc: Biome, changes nothing
+    cmds:
+      - npm run check
+
+  format:
+    desc: Biome with safe fixes
+    cmds:
+      - npx biome check --write .
+
+  test:
+    desc: vitest
+    cmds:
+      - npm test -- {{.CLI_ARGS}}
+
+  build:
+    desc: the static site into dist/ (reads the GitHub API, needs network)
+    cmds:
+      - npm run build
+
+  verify:
+    desc: check and test - run before a step is reported done
+    cmds:
+      - npm run verify
+
+  github:devlog:
+    desc: 'the devlog on GitHub - milestones of ROADMAP, an issue per phase, Q<n>, PP<n>, RR<n>, the board (-- --dry prints, -- --no-board skips the board)'
+    cmds:
+      - python3 scripts/github/devlog.py {{.CLI_ARGS}}
+
+  flow:
+    desc: the craft loop of .github/bos.json, explained
+    cmds:
+      - npx --no -- bos flow explain
