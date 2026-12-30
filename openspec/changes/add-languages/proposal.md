@@ -9,7 +9,7 @@ only. The maker space site was meant to take its dictionaries from the organizat
 ## What Changes
 
 - The front page exists in English and in Polish, with a link between them.
-- The words come from `radiokociamuzyka/.github`, installed as the package `RKM_public`.
+- The words come from `radiokociamuzyka/.github`, installed as the package `@rkm/on-air`.
 
 From `src/locales.js`. Left behind: `vue-i18n` and the maker space's dictionaries.
 
@@ -26,4 +26,4 @@ languages, guessing the visitor's language.
 ## Impact
 
 A new address `/pl/`; the menu, front page and footer take their words from a dictionary. The
-package `RKM_public` is pinned by the lock file: new words need `npm update RKM_public`.
+package `@rkm/on-air` is pinned by the lock file: new words need `npm update @rkm/on-air`.

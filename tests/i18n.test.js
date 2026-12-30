@@ -1,5 +1,5 @@
-import en from "RKM_public/locales/en.json";
-import pl from "RKM_public/locales/pl.json";
+import en from "@rkm/on-air/locales/en.json";
+import pl from "@rkm/on-air/locales/pl.json";
 import { expect, test } from "vitest";
 import menu from "../src/data/menu.json";
 

@@ -1,6 +1,6 @@
-// The site's words in each language, from the organization's .github repository (RKM_public).
-import en from "RKM_public/locales/en.json";
-import pl from "RKM_public/locales/pl.json";
+// The site's words in each language, from the organization's .github repository (@rkm/on-air).
+import en from "@rkm/on-air/locales/en.json";
+import pl from "@rkm/on-air/locales/pl.json";
 
 // pl has to hold every word en has: a missing one is a type error, and a test finds it
 const words: Record<string, typeof en> = { en, pl };

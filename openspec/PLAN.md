@@ -26,7 +26,7 @@ Each change removes the old files it takes; when none is left, the exceptions in
 
 | Change | What is rescued | From |
 | --- | --- | --- |
-| `add-languages` | dictionaries kept in one shared repository, `RKM_public` | `locales.js` |
+| `add-languages` | dictionaries kept in one shared repository, `@rkm/on-air` | `locales.js` |
 | `add-entrance-gate` | the emoji cloud, the three ways to say yes, the page tinted behind it, a new yes when the text's hash changes | `LoadingScreen.vue`, `AcceptTermsAndPolicy.vue`, `emojis.json` |
 | `add-place-icons` | favicons as pixelated icons, coloured by CSS filters | `soc-med/SocMedIcon.vue` |
 | `add-offline` | the page kept for a visit without a network | `registerServiceWorker.js` |
