@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -9,13 +9,10 @@
 		"ignoreUnknown": false,
 		"includes": [
 			"**",
-			"!src/*_copy",
-			"!src/views",
-			"!src/router",
-			"!src/App.vue",
-			"!src/main.js",
-			"!src/locales.js",
-			"!src/registerServiceWorker.js"
+			"!**/*.md",
+			"!**/*.{yml,yaml}",
+			"!src/components_copy",
+			"!src/views"
 		]
 	},
 	"formatter": {

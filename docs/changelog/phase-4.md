@@ -33,3 +33,8 @@ a merge into `main` deploys the site. The error pages are seen and go live as 0.
 plan. The one approach is Astro with small scripts, Vue leaves. Every topic gets an issue once
 the plan stands on `development`. "merge all that will be required" is read as: up to
 `development`; `releasing` and `main` wait for a word.
+
+**Built:** issues #55 to #62 and #64, each by a pull request of its own (#65 to #73).
+`add-embeds` (#63) waits for Q7 and keeps the last five old files. `vue` and `browserfs` left
+`package.json`. "Sign up" and "Log in" are closed: radiokociamuzyka.pl is not registered (Q8).
+The four finished changes wait in `openspec/changes/` for Sett's word to archive them.

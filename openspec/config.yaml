@@ -10,7 +10,7 @@ context: |
   - The page is complete without JavaScript. Scripts add to it and may fail without taking anything away.
   - Astro and small scripts first; Vue only where a component keeps real state in the browser.
   - Bulma gives the look; its variables carry the theme, no fixed colours where a variable exists.
-  - No new third party is asked for anything before the visitor wants it; Bulma's CDN, GitHub's
+  - No new third party is asked for anything before the visitor wants it; GitHub's
     avatars, the media container and http.cat on the error pages are the ones there are.
   - Media live in the bucket named by resources/media/.index.json.
   - From FRONTEND-www.sms.ngo come functions, never its name, logos, yellow branding, texts,

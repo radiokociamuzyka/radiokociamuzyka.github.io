@@ -12,6 +12,8 @@ export default defineConfig({
 	reporter: process.env.CI ? [["list"], ["github"]] : "list",
 	use: {
 		baseURL: `http://127.0.0.1:${port}`,
+		// only offline.spec.js lets it in: requests it answers cannot be stopped by the tests
+		serviceWorkers: "block",
 		launchOptions: {
 			args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
 		},

@@ -1,19 +1,24 @@
 ---
 // The burger's menu, from NavbarBurger.vue and NavbarBurgerModal.vue of FRONTEND-www.sms.ngo.
 // A popover: the browser opens and closes it, no script is needed.
-import menu from "../data/menu.json";
+import { dictionary } from "../lib/i18n";
+import { sections } from "../lib/menu";
+import LanguageLink from "./LanguageLink.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
+
+const words = dictionary(Astro.currentLocale).menu;
 ---
 
 <div id="menu" class="box" popover aria-label="menu">
 	<header>
-		<p class="title is-5">Menu</p>
+		<p class="title is-5">{words.title}</p>
+		<LanguageLink />
 		<ThemeSwitch />
-		<button class="delete is-medium" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="close"></button>
+		<button class="delete is-medium" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={words.close}></button>
 	</header>
 	<nav class="menu">
 		{
-			menu.map(({ label, list }) => (
+			sections(Astro.currentLocale).map(({ label, list }) => (
 				<>
 					<p class="menu-label">{label}</p>
 					<ul class="menu-list">

@@ -1,0 +1,132 @@
+---
+// What a visitor meets first: a card on what the site keeps, before a cloud of emojis, with
+// three ways to say yes. From LoadingScreen.vue and AcceptTermsAndPolicy.vue of
+// FRONTEND-www.sms.ngo. It informs; nothing on the site needs a consent.
+import { Content as En } from "RKM_public/locales/notice.en.md";
+import en from "RKM_public/locales/notice.en.md?raw";
+import { Content as Pl } from "RKM_public/locales/notice.pl.md";
+import pl from "RKM_public/locales/notice.pl.md?raw";
+import { dictionary } from "../lib/i18n";
+import { fingerprint } from "../lib/notice";
+
+const { title, yes } = dictionary(Astro.currentLocale).entrance;
+const Notice = Astro.currentLocale === "pl" ? Pl : En;
+---
+
+<dialog id="entrance" data-notice={fingerprint(en, pl)} aria-labelledby="entrance-title">
+	<div class="sky" aria-hidden="true"></div>
+	<form class="card" method="dialog">
+		<header class="card-header">
+			<h2 class="card-header-title" id="entrance-title">{title}</h2>
+		</header>
+		<div class="card-content content"><Notice /></div>
+		<footer class="card-footer">
+			{yes.map((word) => <button class="card-footer-item">{word}</button>)}
+		</footer>
+	</form>
+</dialog>
+
+<style>
+	#entrance {
+		position: fixed;
+		inset: 0;
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		padding: 1rem;
+		border: 0;
+		overflow: hidden;
+		background: transparent;
+		color: var(--bulma-text);
+	}
+
+	#entrance[open] {
+		display: grid;
+		place-items: center;
+	}
+
+	#entrance::backdrop {
+		background: rgb(0 0 0 / 55%);
+	}
+
+	.sky {
+		position: absolute;
+		inset: 0;
+		filter: sepia(1) saturate(8) contrast(2) hue-rotate(80deg);
+	}
+
+	.sky :global(span) {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		font-size: 30px;
+		line-height: 1;
+	}
+
+	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: 36rem;
+		max-height: 100%;
+	}
+
+	.card-content {
+		overflow-y: auto;
+		margin: 0;
+	}
+
+	.card-footer-item {
+		color: var(--bulma-link-text);
+		cursor: pointer;
+	}
+
+	.card-footer-item:hover {
+		background: var(--bulma-scheme-main-ter);
+	}
+
+	/* the page behind, in the colours of the old .bluratorium */
+	:global([data-entrance] body > :not(#entrance)) {
+		filter: sepia(1) saturate(8) opacity(0.3) contrast(2) hue-rotate(100deg);
+	}
+</style>
+
+<script>
+	const entrance = document.querySelector<HTMLDialogElement>("#entrance");
+	const sky = entrance?.querySelector<HTMLElement>(".sky");
+
+	// what was read last; false when the browser keeps nothing, and then there is nothing to tell
+	const read = () => {
+		try {
+			return localStorage.getItem("entrance");
+		} catch {
+			return false;
+		}
+	};
+
+	if (entrance && sky && read() !== false && read() !== entrance.dataset.notice) {
+		let stop: (() => void) | undefined;
+		entrance.addEventListener("close", () => {
+			delete document.documentElement.dataset.entrance;
+			stop?.();
+			try {
+				localStorage.setItem("entrance", entrance.dataset.notice ?? "");
+			} catch {
+				// full or refused: the card comes again next time
+			}
+		});
+		document.documentElement.dataset.entrance = "";
+		entrance.showModal();
+		import("../lib/cloud")
+			.then(({ fly }) => fly(sky))
+			.then((end) => {
+				if (entrance.open) stop = end;
+				else end();
+			})
+			.catch(() => {
+				// the card does without its cloud
+			});
+	}
+</script>

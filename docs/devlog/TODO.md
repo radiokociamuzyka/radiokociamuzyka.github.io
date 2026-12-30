@@ -15,7 +15,8 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] A first draft of `.env.example`
 - [x] A merge into `releasing` tags and releases, a merge into `main` deploys the site
 - [x] The page tested in a browser before it enters `testing`
-- [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
+- [x] `robots.txt`, `llms.txt`, a sitemap, and a feed that pages announce
+- [x] The minor version raised by itself when a round enters `revision`
 
 ## Phase 1: the cat in the background
 
@@ -52,10 +53,10 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] `add-ascii-cat`: the cat in letters on the 404 page
 - [x] `add-crt-error-pages`: error codes with http.cat's pictures and a quotation, the cats on an old green screen
 - [x] The old frontend brought in file by file (`dev/Sett`), sorted into changes
-- [ ] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package
-- [ ] Links that lead nowhere closed (Q8)
-- [ ] `add-languages`: English and Polish, the words from `RKM_public`
-- [ ] `add-entrance-gate`: the emoji cloud and a notice on the first visit
-- [ ] `add-place-icons`: pixelated icons of the collective's other places (Q6)
-- [ ] `add-offline`: visited pages without a network
+- [x] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package
+- [x] Links that lead nowhere closed (Q8)
+- [x] `add-languages`: English and Polish, the words from `RKM_public`
+- [x] `add-entrance-gate`: the emoji cloud and a notice on the first visit
+- [x] `add-place-icons`: pixelated icons of the collective's other places (Q6)
+- [x] `add-offline`: visited pages without a network
 - [ ] `add-embeds`: posts, films and a calendar, loaded on request (Q7)
