@@ -31,3 +31,35 @@ those parts carries BY (attribution).
 **Decision:** Sett opened pull requests 2-5, `main` into `development`,
 `releasing`, `testing` and `revision`; Cleo merged them on 2026-12-30. The four
 stations hold the same files as `main`.
+
+## 2026-12-30, the comments on issues and pull requests
+
+> I think you can bring answers for Qs from issue's comments. in PRs are some extensive inquiries. grab them into devlog docs, then after PR merging into PRs (pullrequest-o-ception) act as they were there written as usual... wait, we couple times does it like that before, so you should know what to do. rest repos leave for now, we will talk about them later.
+
+**Decision:** the comments are below and in the changelogs of phases 1 and 2.
+Pull requests 14 and 15 were merged into `dev/Cleo` (pull request 6). The other
+repositories wait.
+
+### Q1
+
+On pull request 14:
+
+> i misspel that... but well... let's make it `CC BY-NC-SA 4.0` instead of `CC BY-SA 4.0`.
+>
+> does ads by author and owner of rights violate that license? ergo: if i demand info that i am author, request same license in further variations and mark that earning on that is forbidden i still can place lawful ads traffic tagging that besides proper SEO can lead to residual commercialization as a side effect that i cannot entirely avoid in some point is ok? i am not sure where are boundries of it and how am I obligated by that.
+
+**Decision:** CC BY-NC-SA 4.0 confirmed. On the ads, as an agent reads the text
+(not a lawyer's advice):
+
+- The license binds those who receive the work, not the one who grants it. The
+  owner of the rights may earn on their own work, with ads or otherwise, and may
+  offer it under other terms too (LICENSE, section 6.c).
+- The boundary is other people's work. A contribution that comes in under
+  BY-NC-SA binds Sett like anyone else, and ads next to it may then be
+  commercial use. That is Q5.
+- Others may not earn on it. "NonCommercial" (1.k) means not primarily intended
+  for commercial advantage; whether ads on someone's copy cross that line is not
+  settled by the text.
+- Two rules besides the license: GitHub Pages is not for a site whose focus is
+  advertising or commercial transactions (GitHub's acceptable use policies and
+  Pages limits), and ad or tracking tags in the EU need the visitor's consent first.
