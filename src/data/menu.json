@@ -1,0 +1,31 @@
+[
+	{
+		"label": "Radio Kocia Muzyka",
+		"list": [
+			{ "title": "Home", "href": "https://radiokociamuzyka.github.io/" },
+			{
+				"title": "Documentation",
+				"href": "https://radiokociamuzyka.readthedocs.io"
+			}
+		]
+	},
+	{
+		"label": "More",
+		"list": [
+			{ "title": "About", "href": "https://radiokociamuzyka.github.io/" },
+			{ "title": "Questboard", "href": "https://radiokociamuzyka.github.io/" },
+			{ "title": "Contact" },
+			{
+				"title": "Report an issue",
+				"href": "https://github.com/radiokociamuzyka/radiokociamuzyka.github.io/issues"
+			}
+		]
+	},
+	{
+		"label": "Account",
+		"list": [
+			{ "title": "Sign up", "href": "https://radiokociamuzyka.pl/signup/" },
+			{ "title": "Log in", "href": "https://radiokociamuzyka.pl/login/" }
+		]
+	}
+]
