@@ -72,3 +72,15 @@ On pull request 14:
 `development`, and the watcher (pull request 2 of `radiokociamuzyka/.github`) into
 `main` there. Agents read the media container; writing to it is Sett's (RR2). A first
 draft of `.env.example` comes as its own pull request.
+
+## 2026-12-30, the rules of the branches
+
+### Q10
+
+> yes remove-all besided excluded list i want too, but more like all these with `dev/*` that have be nickname we can recognise as identity, `test/*` that will be all supported os and architectures or browsers or something, `review/*` with separed conditional security inspection or markdown linting or commits inspection that depends if it is required... maybe `release/seo-inquiry`? or `release/notify-mails`? i don't know about that last one, but rest including no more than single point of `main` to maintain the loop integrity for sure will sound like that or similar... but rules, rulesets and policy or protections of branches you can configure already.
+
+**Decision:** four rulesets. The stations, `main` and the four families of names cannot be deleted or
+rewritten; only owners make new branches in those families; `main`, `development`, `testing` and
+`releasing` take only green pull requests. `revision` takes pushes, since the workflow raises the
+version there. Every other branch is deleted once merged, 30 old ones were deleted today. What
+runs under `test/*`, `review/*` and `release/*` is PP2.

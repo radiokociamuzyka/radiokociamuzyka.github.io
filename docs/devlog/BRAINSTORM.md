@@ -4,7 +4,7 @@ Questions for the owner, `## Q<n>. <title>`, each with a *Lean:* (what the
 agent would pick). Answer in [ORDERS.md](ORDERS.md) or in the chat.
 
 Q1 was answered (changelog phase 0), Q2-Q3 (changelog phase 2),
-Q4 and Q9 (changelog phase 3). Q5 waits, on Sett's word (2026-12-30).
+Q4 and Q9 (changelog phase 3), Q10 (changelog phase 0). Q5 waits, on Sett's word (2026-12-30).
 
 ## Q5. How do other people's contributions come in?
 
@@ -37,12 +37,3 @@ could collect passwords there. "About" and "Questboard" lead back to the front p
 *Lean:* the two buttons stay closed until the domain is Sett's. "About" leads to the
 documentation's page about the collective once RKM publishes it, "Questboard" to the board of
 the organization on GitHub once that is public.
-
-## Q10. May the long-lived branches be protected from being deleted?
-
-GitHub deletes a branch once its pull request is merged. In the round of 0.7.0 it deleted
-`development`, `revision`, `testing`, `releasing` and `dev/Cleo`, and moved a pull request of
-dependabot to `main`. Cleo puts them back after every merge.
-
-*Lean:* a ruleset that forbids deleting those five and `dev/Sett`. Topic branches are still
-deleted by themselves.
