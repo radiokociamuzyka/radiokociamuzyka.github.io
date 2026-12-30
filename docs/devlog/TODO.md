@@ -14,7 +14,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] A license, CC BY-NC-SA 4.0 (Q1)
 - [x] A first draft of `.env.example`
 - [x] A merge into `releasing` deploys the site, a merge into `main` tags and releases it
-- [ ] The page tested in a browser before it enters `testing`
+- [x] The page tested in a browser before it enters `testing`
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
 
 ## Phase 1: the cat in the background

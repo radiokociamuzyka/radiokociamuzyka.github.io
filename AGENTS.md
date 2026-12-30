@@ -50,6 +50,7 @@ Agents' own findings: `docs/.agents/NOTES.md`.
 | Command | What it does |
 | --- | --- |
 | `task verify` | Biome and vitest, before a step is reported done |
+| `task test:browser` | the built site in a real browser; also on pull requests into `testing` |
 | `task build` | the site into `dist/`, needs network |
 | `task flow` | the craft loop, explained |
 | `task devlog:state` | where the project stands |
@@ -69,7 +70,7 @@ src/assets/      main.css
 public/          copied as it is
 openspec/        plans of functionalities: PLAN.md, changes/, specs/
 scripts/         version.mjs, the version raised per commit and merged (git hooks)
-tests/           vitest
+tests/           vitest; browser/ is Playwright's
 ```
 
 ## Astro documentation

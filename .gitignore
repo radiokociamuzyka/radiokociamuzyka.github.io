@@ -35,3 +35,7 @@ __pycache__/
 resources/media/*
 !resources/media/.index.json
 !resources/media/README.md
+
+# Playwright
+test-results/
+playwright-report/
