@@ -35,6 +35,8 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    this site only reads what they produce.
 8. **gitrecon** is `github.com/Sarverott/gitrecon`, installed from git. The npm
    package of that name is another author's: never `npx gitrecon`.
+9. **Media live in the bucket** `Sarverott/mediacontainer` on Hugging Face, not in
+   git: `resources/media/README.md`. An upload is Sett's.
 
 Questions, plans and requests: [docs/devlog/README.md](docs/devlog/README.md).
 Agents' own findings: `docs/.agents/NOTES.md`.
