@@ -25,7 +25,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 
 In `radiokociamuzyka/.github`:
 
-- [ ] A scheduled workflow: gitrecon from git at a pinned tag, repositories and events as JSON on the branch `data`, daily (Q2)
+- [x] A scheduled workflow: gitrecon from git at a pinned tag, repositories and events as JSON on the branch `data`, daily (Q2)
 - [ ] Community files for every repository: CONTRIBUTING (Q5), SECURITY, CODE_OF_CONDUCT
 
 Here:
