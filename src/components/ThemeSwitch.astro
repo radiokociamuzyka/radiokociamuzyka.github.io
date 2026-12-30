@@ -11,6 +11,8 @@
 <style>
 	/* Bulma's .button says display, which wins over the attribute */
 	.theme-switch[hidden],
+	/* error pages are always dark */
+	:global([data-error]) .theme-switch,
 	:global([data-theme="dark"]) .moon,
 	:global([data-theme="light"]) .sun {
 		display: none;

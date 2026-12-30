@@ -1,0 +1,26 @@
+name: browser
+
+# The built site in a real browser, before it enters `testing` (tests/browser, playwright.config.js).
+on:
+  pull_request:
+    branches: [testing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+        env: { HUSKY: "0" }
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - run: npm run test:browser
