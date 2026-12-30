@@ -1,5 +1,5 @@
 // The scenarios of openspec/specs/{theme,navigation,repositories}.
-import { expect, fitsTheScreen, phone, test } from "./page";
+import { expect, fitsTheScreen, openMenu, phone, test } from "./page";
 
 const theme = (page) => page.locator("html").getAttribute("data-theme");
 const shown = (page) => page.locator("#repositories li:visible");
@@ -8,6 +8,7 @@ test.describe("theme", () => {
 	test("dark first, switched by keyboard, remembered", async ({ page }) => {
 		await page.goto("/");
 		expect(await theme(page)).toBe("dark");
+		await openMenu(page);
 		await page.locator(".theme-switch:visible").focus();
 		await page.keyboard.press("Enter");
 		expect(await theme(page)).toBe("light");
@@ -24,6 +25,7 @@ test.describe("theme", () => {
 			}),
 		);
 		await page.goto("/");
+		await openMenu(page);
 		await page.locator(".theme-switch:visible").click();
 		expect(await theme(page)).toBe("light");
 	});

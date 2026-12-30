@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-depth: 0 # Q<n> and PP<n> are read as they stood, from the history of their files
       - run: python3 scripts/github/devlog.py --no-board
         env:

@@ -1,6 +1,6 @@
 // The scenarios of openspec's lost-page.
 import errors from "../../src/data/errors.json" with { type: "json" };
-import { expect, fitsTheScreen, phone, test } from "./page";
+import { expect, fitsTheScreen, openMenu, phone, test } from "./page";
 
 test("an unknown address says so and leads back", async ({ page }) => {
 	const answer = await page.goto("/no/such/address");
@@ -27,6 +27,7 @@ test("dark for someone who chose light, who finds the front page light again", a
 	page,
 }) => {
 	await page.goto("/");
+	await openMenu(page);
 	await page.locator(".theme-switch:visible").click();
 	await page.goto("/error/418/");
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

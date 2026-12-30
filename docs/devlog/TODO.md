@@ -20,7 +20,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] Dependabot's group update, with Biome 2.6 set up for it (#58)
 - [x] Issues grouped under their phase, talk and release news in Discussions
 - [x] The long-lived branches protected, every other one deleted once merged (Q10)
-- [ ] More systems and browsers, conditional reviews, steps around a release (PP2)
+- [x] Four browsers, conditional reviews and the SEO inquiry as named checks (PP2)
 
 ## Phase 1: the cat in the background
 

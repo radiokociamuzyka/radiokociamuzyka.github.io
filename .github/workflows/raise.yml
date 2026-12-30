@@ -17,7 +17,7 @@ jobs:
   raise:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7 # zizmor: ignore[artipacked] this job pushes
         with:
           ref: revision
       - name: The next minor version, once per round

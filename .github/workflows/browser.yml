@@ -1,6 +1,7 @@
-name: browser
+name: test
 
-# The built site in a real browser, before it enters `testing` (tests/browser, playwright.config.js).
+# The built site in real browsers, before it enters `testing`: one check test/<name> for each
+# project of playwright.config.js (tests/browser).
 on:
   pull_request:
     branches: [testing]
@@ -10,17 +11,37 @@ permissions:
   contents: read
 
 jobs:
-  browser:
+  test:
+    name: test/${{ matrix.on }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false # one browser's trouble does not hide another's
+      matrix:
+        include:
+          - { on: chromium, engine: chromium }
+          - { on: firefox, engine: firefox }
+          - { on: webkit, engine: webkit }
+          - { on: phone, engine: chromium }
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
         env: { HUSKY: "0" }
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The runner has what Chromium needs. WebKit's libraries, and Mesa that draws the cat for
+      # Firefox without a graphics card, come from Ubuntu's servers, which hang now and then.
+      - run: |
+          deps=$([ "$ENGINE" = chromium ] || echo --with-deps)
+          if [ "$ENGINE" = firefox ]; then
+            sudo timeout 120 apt-get update -q
+            sudo timeout 120 apt-get install -yq --no-install-recommends libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri
+          fi
+          for try in 1 2 3; do timeout 180 npx playwright install $deps --only-shell "$ENGINE" && exit 0; done
+          exit 1
+        env: { ENGINE: "${{ matrix.engine }}" }
       - run: npm run build
         env: { GITHUB_TOKEN: "${{ github.token }}" }
-      - run: npm run test:browser
+      - run: xvfb-run --auto-servernum npx playwright test --project="$ON"
+        env: { ON: "${{ matrix.on }}" }

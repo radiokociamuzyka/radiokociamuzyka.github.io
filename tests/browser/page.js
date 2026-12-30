@@ -19,7 +19,14 @@ export const read = fingerprint(notice("en"), notice("pl"));
 export const test = base.extend({
 	cat: [false, { option: true }],
 	met: [true, { option: true }],
-	page: async ({ page, cat, met }, use) => {
+	page: async ({ page, cat, met, browserName }, use, info) => {
+		// only Firefox may go without the cat, and only where it has no WebGL at all
+		if (cat && browserName === "firefox") {
+			const webgl = await page.evaluate(() =>
+				Boolean(document.createElement("canvas").getContext("webgl2")),
+			);
+			info.skip(!webgl, "Firefox has no WebGL on this machine");
+		}
 		const errors = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		if (!cat) await page.route("**/*.glb", (route) => route.abort());
@@ -34,6 +41,12 @@ export const test = base.extend({
 });
 
 export const phone = { width: 390, height: 844 };
+
+// on a narrow screen the links and switches of the bar stand in the burger's menu
+export async function openMenu(page) {
+	const burger = page.locator(".navbar-burger");
+	if (await burger.isVisible()) await burger.click();
+}
 
 export const fitsTheScreen = (page) =>
 	page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);

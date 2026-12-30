@@ -1,0 +1,25 @@
+name: release checks
+
+# The built site as search engines meet it, before it enters `releasing` (scripts/seo.mjs).
+on:
+  pull_request:
+    branches: [releasing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    name: release/seo-inquiry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+        env: { HUSKY: "0" }
+      - run: npm run build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - run: npm run seo

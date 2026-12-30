@@ -25,6 +25,9 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    being deleted or rewritten; `dev/<name>` is a nickname from `.github/AUTHORS`, made by an owner.
    Into `main`, `development`, `testing` and `releasing` only by a green pull request. Every other
    branch is deleted once merged.
+   Checks by station: `review/*` into `revision` (each only when its files changed), `test/*`
+   into `testing`, `release/seo-inquiry` into `releasing`. GitHub cannot require the reviews,
+   since the workflow pushes the version to `revision`: never merge there while one is red.
 3. **A merge into `releasing` tags and releases, a merge into `main` deploys the
    site.** Never move either without being asked. `raise.yml` raises the minor version on
    `revision` when its line is released already: pull `revision` before going on.
@@ -55,7 +58,9 @@ Agents' own findings: `docs/.agents/NOTES.md`.
 | Command | What it does |
 | --- | --- |
 | `task verify` | Biome and vitest, before a step is reported done |
-| `task test:browser` | the built site in a real browser; also on pull requests into `testing` |
+| `task test:browser` | the built site in Chromium; `npx playwright test --project=firefox` (`webkit`, `phone`) for the others |
+| `task review` | Markdown, its links, the workflows' security |
+| `task seo` | the built site as search engines meet it |
 | `task build` | the site into `dist/`, needs network |
 | `task flow` | the craft loop, explained |
 | `task devlog:state` | where the project stands |
