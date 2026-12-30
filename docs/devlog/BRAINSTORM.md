@@ -3,12 +3,7 @@
 Questions for the owner, `## Q<n>. <title>`, each with a *Lean:* (what the
 agent would pick). Answer in [ORDERS.md](ORDERS.md) or in the chat.
 
-## Q1. Which license?
-
-The repository has none. The BOS project template seeds MIT; save-my-chat in
-this scope uses MPL-2.0.
-
-*Lean:* MIT, it is a small site.
+Q1 was answered (changelog phase 0).
 
 ## Q2. Where does the watcher keep its data, and how often does it run?
 

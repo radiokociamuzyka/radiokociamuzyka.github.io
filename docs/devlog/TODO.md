@@ -9,7 +9,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] The craft loop with `main` as canon, versions raised per commit on `dev/*`
 - [x] Hooks: commitlint, version bump, verify before a push
 - [x] `checks.yml` and dependabot aimed at `development`
-- [ ] `development`, `revision`, `testing`, `releasing` brought level with `main` (RR1)
+- [x] `development`, `revision`, `testing`, `releasing` brought level with `main` (RR1)
 - [x] The devlog on GitHub: milestones and issues
 - [ ] A license (Q1)
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there

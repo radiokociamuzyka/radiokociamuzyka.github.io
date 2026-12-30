@@ -1,7 +1,7 @@
 {
 	"name": "radiokociamuzyka.github.io",
 	"type": "module",
-	"version": "0.6.11",
+	"version": "0.6.12",
 	"private": true,
 	"engines": {
 		"node": ">=22.18.0"
