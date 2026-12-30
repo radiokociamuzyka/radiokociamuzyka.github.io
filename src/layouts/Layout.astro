@@ -2,34 +2,32 @@
 import "../assets/main.css";
 import CatBackground from "../components/CatBackground.astro";
 import Footer from "../components/Footer.astro";
+import RememberedTheme from "../components/RememberedTheme.astro";
 import Topnavs from "../components/topnavs.astro";
-import { github } from "../lib/github";
+import { organization } from "../lib/github";
 
-const { ascii = false } = Astro.props as { ascii?: boolean };
+// `slide`: an error page, always dark, with the old television behind it
+const { slide, title = "Radio Kocia Muzyka on GitHub" } = Astro.props as {
+	slide?: 1 | -1;
+	title?: string;
+};
 
-const orgInfo = await github.request("GET /orgs/{org}", {
-	org: "radiokociamuzyka",
-});
+const { description } = await organization();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-error={slide ? "" : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" href="https://avatars.githubusercontent.com/u/207432944?s=64&v=4" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={orgInfo.data.description} />
-		<title>Radio Kocia Muzyka on GitHub</title>
-		<script is:inline>
-			// the theme chosen last, before anything is painted (ThemeSwitch.astro)
-			try {
-				if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
-			} catch {}
-		</script>
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		{slide ? <meta name="robots" content="noindex" /> : <RememberedTheme />}
 	</head>
 	<body>
-		<CatBackground ascii={ascii} />
+		<CatBackground slide={slide} />
 		<Topnavs></Topnavs>
 		<slot />
 		<Footer />

@@ -1,29 +1,5 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import ErrorPage from "../components/ErrorPage.astro";
 ---
 
-<Layout ascii>
-	<main class="hero is-medium">
-		<div class="hero-body has-text-centered">
-			<div class="words">
-				<h1 class="title is-1">404</h1>
-				<p class="subtitle is-4">Nothing here but the cat.</p>
-				<a class="button is-primary" href="/">Back to the front page</a>
-			</div>
-		</div>
-	</main>
-</Layout>
-
-<style>
-	main {
-		min-height: 70vh;
-	}
-
-	.words {
-		width: fit-content;
-		margin-inline: auto;
-		padding: 1.5rem 2rem;
-		background: color-mix(in srgb, var(--bulma-scheme-main) 85%, transparent);
-		border-radius: var(--bulma-radius-large);
-	}
-</style>
+<ErrorPage code={404} />
