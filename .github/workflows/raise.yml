@@ -1,0 +1,32 @@
+name: raise
+
+# A round entered `revision`. When the line of its version is released already, the next one
+# starts here, or `releasing` would have nothing new to tag (.github/bos.json, versioning.bumps).
+on:
+  push:
+    branches: [revision]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: raise
+  cancel-in-progress: false
+
+jobs:
+  raise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: revision
+      - name: The next minor version, once per round
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/version.mjs raise "$(gh release view --json tagName --jq .tagName)"
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(release): $(node scripts/version.mjs show)"
+          git push origin HEAD:revision
