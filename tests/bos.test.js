@@ -15,6 +15,7 @@ test("the branch the loop releases from is the one that deploys the site", () =>
 
 test.each([
 	"README.md",
+	"LICENSE",
 	"AGENTS.md",
 	"CLAUDE.md",
 	"Taskfile.yml",
