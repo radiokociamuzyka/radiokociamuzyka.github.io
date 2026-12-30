@@ -15,8 +15,11 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] A first draft of `.env.example`
 - [x] A merge into `releasing` tags and releases, a merge into `main` deploys the site
 - [x] The page tested in a browser before it enters `testing`
-- [x] `robots.txt`, `llms.txt`, a sitemap, and a feed that pages announce
-- [x] The minor version raised by itself when a round enters `revision`
+- [x] `robots.txt`, `llms.txt`, a sitemap, and a feed that pages announce (#57)
+- [x] The minor version raised by itself when a round enters `revision` (#64)
+- [x] Dependabot's group update, with Biome 2.6 set up for it (#58)
+- [x] Issues grouped under their phase, talk and release news in Discussions
+- [ ] The long-lived branches protected from deletion (Q10)
 
 ## Phase 1: the cat in the background
 
@@ -38,7 +41,10 @@ Here:
 
 ## Phase 3: the members' share
 
-- [ ] What it holds and who is a member (Q4)
+- [x] What it holds and who is a member (Q4)
+- [x] Nothing of it on this site (Q9)
+- [ ] The first draft of the contact book: a manifest per member, places, tunnels
+- [ ] Better names for `RKM_public` and `RKM_private` (PP1)
 - [ ] Terms of use, privacy policy and the agreement of a member
 - [ ] `radiokociamuzyka/.github-private`, its data refreshed daily
 
@@ -53,10 +59,10 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] `add-ascii-cat`: the cat in letters on the 404 page
 - [x] `add-crt-error-pages`: error codes with http.cat's pictures and a quotation, the cats on an old green screen
 - [x] The old frontend brought in file by file (`dev/Sett`), sorted into changes
-- [x] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package
-- [x] Links that lead nowhere closed (Q8)
-- [x] `add-languages`: English and Polish, the words from `RKM_public`
-- [x] `add-entrance-gate`: the emoji cloud and a notice on the first visit
-- [x] `add-place-icons`: pixelated icons of the collective's other places (Q6)
-- [x] `add-offline`: visited pages without a network
-- [ ] `add-embeds`: posts, films and a calendar, loaded on request (Q7)
+- [x] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package (#55)
+- [x] Links that lead nowhere closed (#56), until Q8 is answered
+- [x] `add-languages`: English and Polish, the words from `RKM_public` (#59)
+- [x] `add-entrance-gate`: the emoji cloud and a notice on the first visit (#60)
+- [x] `add-place-icons`: pixelated icons of the collective's other places (#61), more of them with Q6
+- [x] `add-offline`: visited pages without a network (#62)
+- [ ] `add-embeds`: posts, films and a calendar, loaded on request (#63, Q7)

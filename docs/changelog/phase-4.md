@@ -38,3 +38,11 @@ the plan stands on `development`. "merge all that will be required" is read as: 
 `add-embeds` (#63) waits for Q7 and keeps the last five old files. `vue` and `browserfs` left
 `package.json`. "Sign up" and "Log in" are closed: radiokociamuzyka.pl is not registered (Q8).
 The four finished changes wait in `openspec/changes/` for Sett's word to archive them.
+
+## 2026-12-30, the second round goes live
+
+> bring it to the public view of WAN as static deployed page in the wild for that woderful experience of enjoying it be alive in live production online... it means sure, take `development` through whole loop. as for now there are lot of issues and i'm thinking about bringing devlog refs, feacher notices, random requests, bug raports, etc. to be linked as some packed grouping thingies like subissues or something that we can do with that in this style there. can we bring maybe something into discussions area? further noise over there can lead us toward chaos, halucinations, madness and existentional exhaustion of mental powers...
+
+**Decision:** released as 0.8.0. Issues hang under their phase, forms take bugs and requests,
+Discussions take the talk and one announcement per release (`docs/devlog/README.md`, "Where a
+thing goes").
