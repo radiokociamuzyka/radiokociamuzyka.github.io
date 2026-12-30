@@ -11,9 +11,6 @@
 			"**",
 			"!src/*_copy",
 			"!src/views",
-			"!src/router",
-			"!src/App.vue",
-			"!src/main.js",
 			"!src/locales.js",
 			"!src/registerServiceWorker.js"
 		]
