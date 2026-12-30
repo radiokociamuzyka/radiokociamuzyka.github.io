@@ -1,14 +1,70 @@
-## Development
+# radiokociamuzyka.github.io: guide for agents
 
-When starting the dev server, use background mode:
+The front page of the `radiokociamuzyka` organization, an Astro site deployed
+to GitHub Pages. Scope `radiokociamuzyka`
+(`forge/radiokociamuzyka/radiokociamuzyka.github.io`). The workshop-level rules
+in `~/__WORKSHOP/AGENTS.md` still apply; where they differ, this file wins here.
+
+The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
+**Joker**, GitHub Copilot **Jarvis**.
+
+## Rules
+
+1. **Who may commit.** An agent commits once Sett has it written into
+   `.github/AUTHORS`. Until then it leaves its edits uncommitted and says what
+   it changed and why. Cleo was confirmed on 2026-12-30.
+2. **Where edits go: the BOS craft loop** (`.github/bos.json`). `main` (canon)
+   → `development` → `revision` → `testing` → `releasing` → `main` through a
+   pull request. The canon is called `main` here, not `master`. Each
+   contributor works on `dev/<name>`, made from `development`.
+   **One change is one commit, one feature is one pull request**: a feature
+   gets its own branch `dev-<Name>/<type>/<topic>` made from `dev/<name>`, and
+   its pull request goes into `dev/<name>`. Those branches do not raise the
+   version, so they do not collide on it.
+3. **A push to `main` deploys the site.** Never push it without being asked.
+4. **Commits** are conventional (`type(scope): subject`), one finished step
+   each, never `--no-verify`. On `dev/*` the pre-commit hook raises the patch
+   version: never edit a version by hand, never `--amend` there.
+5. **Static hosting only.** GitHub Pages runs no server code. What the site
+   knows about the organization is read while it is built.
+6. **Tasks arrive as `// NOTE: ` comments** too. Build what is concrete, keep
+   the NOTE, report the ones left with the question that blocks them.
+7. **Nothing organization-wide lives here.** Automations and community files
+   shared by every repository belong to
+   [radiokociamuzyka/.github](https://github.com/radiokociamuzyka/.github);
+   this site only reads what they produce.
+8. **gitrecon** is `github.com/Sarverott/gitrecon`, installed from git. The npm
+   package of that name is another author's: never `npx gitrecon`.
+
+Questions, plans and requests: [docs/devlog/README.md](docs/devlog/README.md).
+Agents' own findings: `docs/.agents/NOTES.md`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `task verify` | Biome and vitest, before a step is reported done |
+| `task build` | the site into `dist/`, needs network |
+| `task flow` | the craft loop, explained |
+| `task devlog:state` | where the project stands |
+| `task github:devlog` | milestones, and an issue per phase, Q, PP and RR, from the devlog |
+
+When starting the dev server, use background mode: `astro dev --background`.
+Manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
+
+## Layout
 
 ```
-astro dev --background
+src/pages/       routes: index, 404, rss.xml, and the empty llms.txt and robots.txt
+src/layouts/     the page shell, reads the organization's description
+src/components/  the navigation bar and the welcome block
+src/assets/      main.css
+public/          copied as it is
+scripts/         version.mjs, the version raised per commit and merged (git hooks)
+tests/           vitest
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
+## Astro documentation
 
 Full documentation: https://docs.astro.build
 
