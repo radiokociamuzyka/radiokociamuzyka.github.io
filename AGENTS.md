@@ -21,7 +21,8 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    gets its own branch `dev-<Name>/<type>/<topic>` made from `dev/<name>`, and
    its pull request goes into `dev/<name>`. Those branches do not raise the
    version, so they do not collide on it.
-3. **A push to `main` deploys the site.** Never push it without being asked.
+3. **A merge into `releasing` deploys the site, a merge into `main` tags and releases
+   it.** Never move either without being asked.
 4. **Commits** are conventional (`type(scope): subject`), one finished step
    each, never `--no-verify`. On `dev/*` the pre-commit hook raises the patch
    version: never edit a version by hand, never `--amend` there.
