@@ -30,3 +30,8 @@ docs/devlog/STATE.md
 .claude/settings.local.json
 
 __pycache__/
+
+# media live in the bucket, git keeps their index
+resources/media/*
+!resources/media/.index.json
+!resources/media/README.md

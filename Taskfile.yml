@@ -54,6 +54,18 @@ tasks:
     cmds:
       - python3 scripts/github/devlog.py {{.CLI_ARGS}}
 
+  media:verify:
+    desc: the public media against resources/media/.index.json, no login needed
+    cmds:
+      - python3 scripts/media.py verify
+
+  # NOTE: writes to Sett's bucket with Sett's credentials; not run by an agent unasked
+  media:upload:
+    desc: what the media container lacks uploaded, then verified (HF_TOKEN from the environment or the forge's .env, or a Hugging Face login)
+    dotenv: [".env", "../../.env"]
+    cmds:
+      - uv run --script scripts/media.py upload
+
   flow:
     desc: the craft loop of .github/bos.json, explained
     cmds:
