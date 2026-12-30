@@ -19,7 +19,8 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] The minor version raised by itself when a round enters `revision` (#64)
 - [x] Dependabot's group update, with Biome 2.6 set up for it (#58)
 - [x] Issues grouped under their phase, talk and release news in Discussions
-- [ ] The long-lived branches protected from deletion (Q10)
+- [x] The long-lived branches protected, every other one deleted once merged (Q10)
+- [ ] More systems and browsers, conditional reviews, steps around a release (PP2)
 
 ## Phase 1: the cat in the background
 

@@ -21,6 +21,10 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    gets its own branch `dev-<Name>/<type>/<topic>` made from `dev/<name>`, and
    its pull request goes into `dev/<name>`. Those branches do not raise the
    version, so they do not collide on it.
+   Rulesets on GitHub keep the stations, `main` and `dev/*`, `test/*`, `review/*`, `release/*` from
+   being deleted or rewritten; `dev/<name>` is a nickname from `.github/AUTHORS`, made by an owner.
+   Into `main`, `development`, `testing` and `releasing` only by a green pull request. Every other
+   branch is deleted once merged.
 3. **A merge into `releasing` tags and releases, a merge into `main` deploys the
    site.** Never move either without being asked. `raise.yml` raises the minor version on
    `revision` when its line is released already: pull `revision` before going on.
