@@ -1,0 +1,14 @@
+---
+import ErrorPage from "../../components/ErrorPage.astro";
+import errors from "../../data/errors.json";
+
+export const getStaticPaths = () =>
+	errors.map(({ code }) => ({
+		params: { code: String(code) },
+		props: { code },
+	}));
+
+const { code } = Astro.props;
+---
+
+<ErrorPage code={code} />

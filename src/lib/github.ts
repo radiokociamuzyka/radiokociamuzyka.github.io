@@ -6,3 +6,7 @@ import { Octokit } from "@octokit/core";
 export const github = new Octokit({
 	auth: process.env.GITHUB_TOKEN || undefined,
 });
+
+// what GitHub says about the organization, asked once for all pages
+const asked = github.request("GET /orgs/{org}", { org: "radiokociamuzyka" });
+export const organization = async () => (await asked).data;

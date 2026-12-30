@@ -20,14 +20,17 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { RGBShiftShader } from "three/addons/shaders/RGBShiftShader.js";
+import { heads, place } from "./parade";
 import { approach, poseAt } from "./poses";
 
-// `ascii`: drawn in letters and bouncing, from 3d-model-display/main.js of FRONTEND-www.sms.ngo
+// `slide`: a row of cats drawn in letters, bouncing and sliding to the right (1) or to the left (-1);
+// the letters come from 3d-model-display/main.js of FRONTEND-www.sms.ngo. 0 is the one cat in colours.
 export async function showCat(
 	container: HTMLElement,
 	modelUrl: string,
-	ascii = false,
+	slide = 0,
 ) {
+	const ascii = slide !== 0;
 	// first the model: when it does not come, the page stays as it is
 	const { scene: model } = await new GLTFLoader().loadAsync(modelUrl);
 
@@ -77,6 +80,16 @@ export async function showCat(
 		stand.position.z += (position[2] - stand.position.z) * part;
 	};
 
+	// the row of the error pages: copies share the model's shape and colours
+	const row = [model];
+	const parade = (seconds: number) => {
+		row.forEach((head, index) => {
+			const { x, y } = place(index, row.length, seconds, slide);
+			head.position.set(x, y, 0);
+			head.rotation.y = Math.sin(seconds * 0.7 + x) * 0.5;
+		});
+	};
+
 	let drawn = 0;
 	const frame = (time = 0) => {
 		// every picture in letters rewrites a page of text: 20 a second are enough
@@ -84,17 +97,19 @@ export async function showCat(
 		drawn = time;
 		timer.update(time);
 		const delta = timer.getDelta();
-		moveStand(approach(delta));
-		model.rotation.y += 0.06 * delta;
-		model.position.y = ascii
-			? Math.abs(Math.sin(timer.getElapsed() * 2)) * 0.5
-			: Math.sin(timer.getElapsed() * 0.5) * 0.05;
+		if (ascii) parade(timer.getElapsed());
+		else {
+			moveStand(approach(delta));
+			model.rotation.y += 0.06 * delta;
+			model.position.y = Math.sin(timer.getElapsed() * 0.5) * 0.05;
+		}
 		draw();
 	};
 
 	// one picture instead of a film, for those who asked their system for less motion
 	const picture = () => {
-		moveStand(1);
+		if (ascii) parade(0);
+		else moveStand(1);
 		draw();
 	};
 
@@ -104,6 +119,18 @@ export async function showCat(
 		camera.updateProjectionMatrix();
 		renderer.setSize(width, height);
 		setSize(width, height);
+		if (ascii) {
+			const seen =
+				2 *
+				camera.position.z *
+				Math.tan((camera.fov * Math.PI) / 360) *
+				camera.aspect;
+			while (row.length < heads(seen)) {
+				const head = model.clone();
+				stand.add(head);
+				row.push(head);
+			}
+		}
 		if (still.matches) picture();
 	};
 
