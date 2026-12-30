@@ -22,7 +22,8 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    its pull request goes into `dev/<name>`. Those branches do not raise the
    version, so they do not collide on it.
 3. **A merge into `releasing` tags and releases, a merge into `main` deploys the
-   site.** Never move either without being asked.
+   site.** Never move either without being asked. `raise.yml` raises the minor version on
+   `revision` when its line is released already: pull `revision` before going on.
 4. **Commits** are conventional (`type(scope): subject`), one finished step
    each, never `--no-verify`. On `dev/*` the pre-commit hook raises the patch
    version: never edit a version by hand, never `--amend` there.
@@ -62,7 +63,7 @@ Manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
 ## Layout
 
 ```
-src/pages/       routes: index, 404, rss.xml, and the empty llms.txt and robots.txt
+src/pages/       routes: index, 404, error/<code>, rss.xml, llms.txt, robots.txt
 src/layouts/     the page shell, reads the organization's description
 src/components/  the navigation bar, the welcome block, the cat behind the page
 src/lib/         cat.ts (the three.js scene), poses.ts (its pose per part of the page)

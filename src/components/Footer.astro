@@ -1,12 +1,17 @@
 ---
 // From Footer_BottomLinks.vue (FRONTEND-www.sms.ngo).
+import { dictionary } from "../lib/i18n";
+import Places from "./Places.astro";
+
+const words = dictionary(Astro.currentLocale).footer;
 ---
 
 <footer class="footer">
+	<Places />
 	<p class="has-text-centered">
-		Radio Kocia Muzyka, by <a href="https://sarverott.com">Sett Sarverott</a>.
-		Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>,{" "}
-		<a href="https://github.com/radiokociamuzyka/radiokociamuzyka.github.io">source on GitHub</a>.
+		Radio Kocia Muzyka, {words.by} <a href="https://sarverott.com">Sett Sarverott</a>.{" "}
+		{words.license} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>,{" "}
+		<a href="https://github.com/radiokociamuzyka/radiokociamuzyka.github.io">{words.source}</a>.
 	</p>
 </footer>
 

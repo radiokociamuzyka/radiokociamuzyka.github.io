@@ -1,9 +1,11 @@
 ---
+import { dictionary } from "../lib/i18n";
+
 // The sun and the moon of FRONTEND-www.sms.ngo. Hidden until its script runs; the remembered
 // theme itself is applied in the head of Layout.astro, before the first paint.
 ---
 
-<button class="button theme-switch" type="button" hidden aria-label="Switch between light and dark">
+<button class="button theme-switch" type="button" hidden aria-label={dictionary(Astro.currentLocale).menu.theme}>
 	<span class="sun" aria-hidden="true">&#x2600;&#xFE0E;</span>
 	<span class="moon" aria-hidden="true">&#x263E;</span>
 </button>
