@@ -3,22 +3,24 @@
 Questions for the owner, `## Q<n>. <title>`, each with a *Lean:* (what the
 agent would pick). Answer in [ORDERS.md](ORDERS.md) or in the chat.
 
-Q1 was answered (changelog phase 0).
+Q1 was answered (changelog phase 0), Q2-Q3 (changelog phase 2).
 
-## Q2. Where does the watcher keep its data, and how often does it run?
+## Q4. What does the members' share hold, and who is a member?
 
-The GitHub events API only looks back a limited window, so history exists only
-if the watcher keeps it. A commit per run on the default branch of `.github`
-would bury its history.
+"Federative share of checksums and links": of what (releases, media, repositories,
+other people's mirrors), and does each member only read it or also add to it?
+`radiokociamuzyka/.github-private` does not exist yet, and the organization has one
+member. Its terms of use and privacy policy depend on the answer, because a list of
+members and what they share is data about people.
 
-*Lean:* once a day, JSON on a separate `data` branch of
-`radiokociamuzyka/.github`, read here through `raw.githubusercontent.com`.
+*Lean:* begin with checksums and links of the organization's own releases and media.
+A member is someone invited to the organization on GitHub who agreed to the terms by
+a pull request adding their own line to a members file. Members read; adding comes later.
 
-## Q3. What rebuilds the site when the data changes?
+## Q5. How do other people's contributions come in?
 
-A workflow's own `GITHUB_TOKEN` cannot start a workflow in another repository.
-Either this repository rebuilds on its own schedule, or `.github` triggers it
-with a token kept as a secret.
+Under CC BY-NC-SA alone, a contribution of someone else binds Sett too, so ads next
+to it could break its non-commercial part (changelog phase 0, Q1).
 
-*Lean:* its own daily schedule in `astro.yml`, an hour after the watcher; no
-secret to look after.
+*Lean:* a sentence in CONTRIBUTING: who contributes keeps their rights, and lets Sett
+use the contribution on any terms, commercially too.

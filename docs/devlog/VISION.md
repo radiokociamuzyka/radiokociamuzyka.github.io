@@ -21,3 +21,6 @@ people who have never seen the organization, kept current by itself.
 - **Phase 2, the watcher.** A scheduled gitrecon run in
   `radiokociamuzyka/.github` collects the organization's public activity as
   JSON; this site shows it.
+- **Phase 3, the members' share.** `radiokociamuzyka/.github-private` holds
+  checksums and links shared among declared members of the collective, under
+  an agreement, terms of use and a privacy policy.

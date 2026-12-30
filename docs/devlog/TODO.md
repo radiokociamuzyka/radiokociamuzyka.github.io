@@ -18,16 +18,22 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 
 - [x] The old page's mechanics brought back as a component on npm's three.js
 - [x] What the old code broke on, repaired: a missing model, fighting tweens, reduced motion
+- [ ] The model served from the media container (RR2)
 
 ## Phase 2: the watcher
 
 In `radiokociamuzyka/.github`:
 
-- [ ] A scheduled workflow: gitrecon from git at a pinned tag, `org-repos` and `events org:radiokociamuzyka` as JSON (Q2)
-- [ ] The JSON kept where this site can read it (Q2)
-- [ ] Community files for every repository: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT
+- [ ] A scheduled workflow: gitrecon from git at a pinned tag, repositories and events as JSON on the branch `data`, daily (Q2)
+- [ ] Community files for every repository: CONTRIBUTING (Q5), SECURITY, CODE_OF_CONDUCT
 
 Here:
 
+- [ ] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
 - [ ] Repositories and activity shown from that JSON
-- [ ] The site rebuilt when the data changes (Q3)
+
+## Phase 3: the members' share
+
+- [ ] What it holds and who is a member (Q4)
+- [ ] Terms of use, privacy policy and the agreement of a member
+- [ ] `radiokociamuzyka/.github-private`, its data refreshed daily
