@@ -22,8 +22,10 @@ people who have never seen the organization, kept current by itself.
   `radiokociamuzyka/.github` collects the organization's public activity as
   JSON; this site shows it.
 - **Phase 3, the members' share.** `radiokociamuzyka/.github-private` holds
-  checksums and links shared among declared members of the collective, under
-  an agreement, terms of use and a privacy policy.
+  the contact book of the collective: a manifest per member with a nickname and public
+  keys, the places they share across the net, how to come in, and tunnels made from it.
+  Checksums and links of releases too, under an agreement, terms of use and a privacy
+  policy. It is the first organization of its type in TriStar: a prototype to prove it.
 - **Phase 4, rescued from the maker space site.** What Sett built for
   `FRONTEND-www.sms.ngo` and nobody used gets a life here, one functionality at
   a time, without that place's branding.
