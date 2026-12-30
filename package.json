@@ -23,12 +23,10 @@
 	"dependencies": {
 		"@astrojs/rss": "^4.0.19",
 		"astro": "^7.0.7",
-		"browserfs": "^1.4.3",
 		"bulma": "^1.0.4",
 		"octokit": "^5.0.5",
 		"RKM_public": "github:radiokociamuzyka/.github",
-		"three": "^0.185.1",
-		"vue": "^3.5.39"
+		"three": "^0.185.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.3",
