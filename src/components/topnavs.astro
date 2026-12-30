@@ -1,14 +1,16 @@
 ---
-import menu from "../data/menu.json";
+import { home } from "../lib/i18n";
+import { sections } from "../lib/menu";
+import LanguageLink from "./LanguageLink.astro";
 import Menu from "./Menu.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
-const [main, more, account] = menu;
+const [main, more, account] = sections(Astro.currentLocale);
 ---
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
-    <a class="navbar-item" href="/">
+    <a class="navbar-item" href={home(Astro.currentLocale ?? "en")}>
       <img src="https://avatars.githubusercontent.com/u/207432944?s=200&v=4" alt="Radio Kocia Muzyka" style="height: 100%;">
     </a>
 
@@ -38,6 +40,7 @@ const [main, more, account] = menu;
     <div class="navbar-end">
       <div class="navbar-item">
         <div class="buttons">
+          <LanguageLink />
           <ThemeSwitch />
           {account.list.map(({ title, href }, index) => (
             <a class:list={["button", index === 0 ? "is-primary" : "is-light"]} href={href} disabled={!href} aria-disabled={href ? undefined : "true"}>{title}</a>
