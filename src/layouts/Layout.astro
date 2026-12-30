@@ -18,6 +18,12 @@ const orgInfo = await github.request("GET /orgs/{org}", {
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={orgInfo.data.description} />
 		<title>Radio Kocia Muzyka on GitHub</title>
+		<script is:inline>
+			// the theme chosen last, before anything is painted (ThemeSwitch.astro)
+			try {
+				if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+			} catch {}
+		</script>
 	</head>
 	<body>
 		<CatBackground />
