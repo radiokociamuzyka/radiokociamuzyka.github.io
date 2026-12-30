@@ -54,6 +54,12 @@ tasks:
     cmds:
       - python3 scripts/github/devlog.py {{.CLI_ARGS}}
 
+  test:browser:
+    desc: the built site in a real browser (npx playwright install chromium, once)
+    cmds:
+      - npm run build
+      - npm run test:browser
+
   specs:
     desc: the OpenSpec changes and specs checked strictly, then the open changes listed
     cmds:
