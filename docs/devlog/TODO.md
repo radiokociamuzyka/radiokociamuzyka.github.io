@@ -43,7 +43,7 @@ Here:
 
 One functionality is one OpenSpec change; the order and the sources: [openspec/PLAN.md](../../openspec/PLAN.md).
 
-- [ ] OpenSpec adopted, the plan of the rescue
+- [x] OpenSpec adopted, the plan of the rescue
 - [ ] `add-theme-switch`: light and dark, remembered
 - [ ] `add-menu`: the burger opens a menu written as data
 - [ ] `add-repository-panel`: the organization's repositories, filtered and searched, with figures

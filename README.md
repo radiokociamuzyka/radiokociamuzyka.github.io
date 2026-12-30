@@ -17,7 +17,7 @@ Documentation of the project itself: <https://radiokociamuzyka.readthedocs.io>.
 
 ## Use
 
-Node.js 22.18 or newer. [Task](https://taskfile.dev) is optional, the npm
+Node.js 22.20 or newer. [Task](https://taskfile.dev) is optional, the npm
 scripts do the same.
 
 ```sh

@@ -37,6 +37,9 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    package of that name is another author's: never `npx gitrecon`.
 9. **Media live in the bucket** `Sarverott/mediacontainer` on Hugging Face, not in
    git: `resources/media/README.md`. An upload is Sett's.
+10. **A functionality is planned in OpenSpec** before it is built: `openspec/PLAN.md`
+    for the order, `openspec/config.yaml` for the rules. Its change travels in the same
+    pull request as the code; archiving is Sett's call. `task specs` checks everything.
 
 Questions, plans and requests: [docs/devlog/README.md](docs/devlog/README.md).
 Agents' own findings: `docs/.agents/NOTES.md`.
@@ -63,6 +66,7 @@ src/components/  the navigation bar, the welcome block, the cat behind the page
 src/lib/         cat.ts (the three.js scene), poses.ts (its pose per part of the page)
 src/assets/      main.css
 public/          copied as it is
+openspec/        plans of functionalities: PLAN.md, changes/, specs/
 scripts/         version.mjs, the version raised per commit and merged (git hooks)
 tests/           vitest
 ```

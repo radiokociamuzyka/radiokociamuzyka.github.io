@@ -54,6 +54,12 @@ tasks:
     cmds:
       - python3 scripts/github/devlog.py {{.CLI_ARGS}}
 
+  specs:
+    desc: the OpenSpec changes and specs checked strictly, then the open changes listed
+    cmds:
+      - npm run specs
+      - npx --no -- openspec list
+
   media:verify:
     desc: the public media against resources/media/.index.json, no login needed
     cmds:
