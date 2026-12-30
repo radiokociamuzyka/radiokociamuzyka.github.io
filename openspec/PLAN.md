@@ -12,7 +12,7 @@ Sett alone. Progress is not repeated here: `task specs` lists the open changes.
 
 ## The order
 
-| Change | What is rescued | From |
+| Change (all four archived 2026-12-30) | What is rescued | From |
 | --- | --- | --- |
 | `add-theme-switch` | the sun and moon button, remembered | `ThemeButton.vue`, `icons/moon.vue`, `icons/sun.vue` |
 | `add-menu` | the burger that opens a menu written as data | `head-navbar/NavbarBurger.vue`, `NavbarBurgerModal.vue` |

@@ -13,6 +13,8 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] The devlog on GitHub: milestones and issues
 - [x] A license, CC BY-NC-SA 4.0 (Q1)
 - [x] A first draft of `.env.example`
+- [x] A merge into `releasing` tags and releases, a merge into `main` deploys the site
+- [x] The page tested in a browser before it enters `testing`
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
 
 ## Phase 1: the cat in the background
@@ -48,4 +50,5 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] `add-menu`: the burger opens a menu written as data
 - [x] `add-repository-panel`: the organization's repositories, filtered and searched, with figures
 - [x] `add-ascii-cat`: the cat in letters on the 404 page
+- [x] `add-crt-error-pages`: error codes with http.cat's pictures and a quotation, the cats on an old green screen
 - [ ] The rest of the plan, each when it is taken

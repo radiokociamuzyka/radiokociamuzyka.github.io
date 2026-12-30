@@ -4,13 +4,14 @@ schema: spec-driven
 context: |
   radiokociamuzyka.github.io is a static Astro site on GitHub Pages. Read AGENTS.md first.
   - One functionality is one change, one branch dev-<Name>/<type>/<topic> from dev/<name>, one pull
-    request that carries its OpenSpec change. A push to main deploys; agents never merge there.
+    request that carries its OpenSpec change. A merge into releasing tags a release, one into main deploys;
+    agents move neither unasked.
   - Static hosting: no server code, no query strings on the server, everything known at build time.
   - The page is complete without JavaScript. Scripts add to it and may fail without taking anything away.
   - Astro and small scripts first; Vue only where a component keeps real state in the browser.
   - Bulma gives the look; its variables carry the theme, no fixed colours where a variable exists.
   - No new third party is asked for anything before the visitor wants it; Bulma's CDN, GitHub's
-    avatars and the media container are the ones there are.
+    avatars, the media container and http.cat on the error pages are the ones there are.
   - Media live in the bucket named by resources/media/.index.json.
   - From FRONTEND-www.sms.ngo come functions, never its name, logos, yellow branding, texts,
     calendars or accounts.

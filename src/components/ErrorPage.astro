@@ -1,0 +1,114 @@
+---
+// One error: http.cat's picture with its source, what the code means, a quotation that fits.
+import errors from "../data/errors.json";
+import Layout from "../layouts/Layout.astro";
+import { direction, releases } from "../lib/release";
+
+const { code } = Astro.props as { code: number };
+const error = errors.find((one) => one.code === code);
+if (!error) throw new Error(`no error ${code} in src/data/errors.json`);
+const { name, meaning, quote, author, work } = error;
+const source = `https://http.cat/status/${code}`;
+---
+
+<Layout slide={direction(releases())} title={`${code} ${name} - Radio Kocia Muzyka`}>
+	<main>
+		<article>
+			<figure>
+				<a href={source}>
+					<img src={`https://http.cat/${code}.jpg`} width="750" height="600" alt={`${code} ${name}, as a cat`} />
+				</a>
+				<figcaption>Picture: <a href={source}>http.cat/status/{code}</a></figcaption>
+			</figure>
+			<div>
+				<h1 class="title is-2">{code} {name}</h1>
+				<p class="subtitle is-5">{meaning}</p>
+				<blockquote>
+					<p>{quote}</p>
+					<footer>{author}, <cite>{work}</cite></footer>
+				</blockquote>
+				<a class="button is-primary" href="/">Back to the front page</a>
+			</div>
+		</article>
+		<nav aria-label="other errors">
+			{errors.map((one) => (
+				<a href={`/error/${one.code}/`} title={one.name} aria-current={one.code === code ? "page" : undefined}>{one.code}</a>
+			))}
+		</nav>
+	</main>
+</Layout>
+
+<style>
+	main {
+		display: grid;
+		align-content: center;
+		gap: 1.5rem;
+		min-height: 75vh;
+		max-width: 60rem;
+		margin-inline: auto;
+		padding: 2rem 1rem;
+	}
+
+	article {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 2rem;
+		padding: 1.5rem;
+		background: rgb(0 0 0 / 82%);
+		border: 1px solid #35ff6b55;
+		border-radius: var(--bulma-radius-large);
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.85rem;
+	}
+
+	blockquote {
+		margin-bottom: 1.5rem;
+		padding-left: 1rem;
+		border-left: 3px solid #35ff6b;
+	}
+
+	blockquote p {
+		font-style: italic;
+	}
+
+	blockquote footer {
+		margin-top: 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem;
+	}
+
+	nav a {
+		padding: 0.25rem 0.5rem;
+		background: rgb(0 0 0 / 82%);
+		color: #35ff6b;
+		font-family: monospace;
+	}
+
+	nav a[aria-current] {
+		background: #35ff6b;
+		color: #000;
+	}
+
+	@media (max-width: 768px) {
+		article {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+	}
+</style>
