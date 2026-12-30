@@ -28,7 +28,8 @@ task build     # the static site into dist/
 ```
 
 The build calls the GitHub API. Without a token that is 60 requests an hour for
-one address; `GITHUB_TOKEN` in the environment raises it.
+one address; `GITHUB_TOKEN` raises it, from
+the environment or from `.env` ([.env.example](.env.example)).
 
 ## Develop
 
