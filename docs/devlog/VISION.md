@@ -24,3 +24,6 @@ people who have never seen the organization, kept current by itself.
 - **Phase 3, the members' share.** `radiokociamuzyka/.github-private` holds
   checksums and links shared among declared members of the collective, under
   an agreement, terms of use and a privacy policy.
+- **Phase 4, rescued from the maker space site.** What Sett built for
+  `FRONTEND-www.sms.ngo` and nobody used gets a life here, one functionality at
+  a time, without that place's branding.
