@@ -21,7 +21,8 @@ The owner is **Sett** (Sett Sarverott). Claude Code is called **Cleo**, Codex
    gets its own branch `dev-<Name>/<type>/<topic>` made from `dev/<name>`, and
    its pull request goes into `dev/<name>`. Those branches do not raise the
    version, so they do not collide on it.
-3. **A push to `main` deploys the site.** Never push it without being asked.
+3. **A merge into `releasing` tags and releases, a merge into `main` deploys the
+   site.** Never move either without being asked.
 4. **Commits** are conventional (`type(scope): subject`), one finished step
    each, never `--no-verify`. On `dev/*` the pre-commit hook raises the patch
    version: never edit a version by hand, never `--amend` there.
@@ -49,6 +50,7 @@ Agents' own findings: `docs/.agents/NOTES.md`.
 | Command | What it does |
 | --- | --- |
 | `task verify` | Biome and vitest, before a step is reported done |
+| `task test:browser` | the built site in a real browser; also on pull requests into `testing` |
 | `task build` | the site into `dist/`, needs network |
 | `task flow` | the craft loop, explained |
 | `task devlog:state` | where the project stands |
@@ -68,7 +70,7 @@ src/assets/      main.css
 public/          copied as it is
 openspec/        plans of functionalities: PLAN.md, changes/, specs/
 scripts/         version.mjs, the version raised per commit and merged (git hooks)
-tests/           vitest
+tests/           vitest; browser/ is Playwright's
 ```
 
 ## Astro documentation

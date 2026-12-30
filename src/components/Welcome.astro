@@ -1,25 +1,24 @@
 ---
 // The front page: hero, figures and panel of FRONTEND-www.sms.ngo, filled by gitrecon's watcher.
-import { github } from "../lib/github";
+import { github, organization } from "../lib/github";
 import { eventsOfLast, repositories } from "../lib/organization";
 import Figures from "./Figures.astro";
 import Repositories from "./Repositories.astro";
 
-const [{ data: organization }, { data: zen }, repos, events] =
-	await Promise.all([
-		github.request("GET /orgs/{org}", { org: "radiokociamuzyka" }),
-		github.request("GET /zen"),
-		repositories(),
-		eventsOfLast(30),
-	]);
+const [about, { data: zen }, repos, events] = await Promise.all([
+	organization(),
+	github.request("GET /zen"),
+	repositories(),
+	eventsOfLast(30),
+]);
 const forks = repos.filter(({ fork }) => fork).length;
 ---
 
 <main>
 	<header class="hero is-medium">
 		<div class="hero-body">
-			<h1 class="title is-1">{organization.name ?? "Radio Kocia Muzyka"}</h1>
-			{organization.description && <p class="subtitle is-4">{organization.description}</p>}
+			<h1 class="title is-1">{about.name ?? "Radio Kocia Muzyka"}</h1>
+			{about.description && <p class="subtitle is-4">{about.description}</p>}
 			<blockquote cite="https://api.github.com/zen">{zen}</blockquote>
 		</div>
 	</header>
