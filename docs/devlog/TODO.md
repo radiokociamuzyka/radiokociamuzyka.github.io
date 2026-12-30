@@ -16,6 +16,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] A merge into `releasing` tags and releases, a merge into `main` deploys the site
 - [x] The page tested in a browser before it enters `testing`
 - [x] `robots.txt`, `llms.txt`, a sitemap, and a feed that pages announce
+- [x] The minor version raised by itself when a round enters `revision`
 
 ## Phase 1: the cat in the background
 
