@@ -57,5 +57,5 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] `add-languages`: English and Polish, the words from `RKM_public`
 - [ ] `add-entrance-gate`: the emoji cloud and a notice on the first visit
 - [x] `add-place-icons`: pixelated icons of the collective's other places (Q6)
-- [ ] `add-offline`: visited pages without a network
+- [x] `add-offline`: visited pages without a network
 - [ ] `add-embeds`: posts, films and a calendar, loaded on request (Q7)
