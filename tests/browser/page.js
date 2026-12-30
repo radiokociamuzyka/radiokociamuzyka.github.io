@@ -1,14 +1,33 @@
+import { readFileSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
+import { fingerprint } from "../../src/lib/notice";
 
 export { expect };
 
+const notice = (language) =>
+	readFileSync(
+		new URL(
+			`../../node_modules/RKM_public/locales/notice.${language}.md`,
+			import.meta.url,
+		),
+		"utf8",
+	);
+export const read = fingerprint(notice("en"), notice("pl"));
+
 // A page that fails on any error thrown in it. `cat: true` lets the model (3 MB) come from the bucket.
+// `met: true`: the visitor was here before and is not stopped by the entrance.
 export const test = base.extend({
 	cat: [false, { option: true }],
-	page: async ({ page, cat }, use) => {
+	met: [true, { option: true }],
+	page: async ({ page, cat, met }, use) => {
 		const errors = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		if (!cat) await page.route("**/*.glb", (route) => route.abort());
+		if (met)
+			await page.addInitScript(
+				(read) => localStorage.setItem("entrance", read),
+				read,
+			);
 		await use(page);
 		expect(errors).toEqual([]);
 	},

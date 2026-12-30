@@ -1,34 +1,29 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { github } from "../lib/github";
+import { github, organization } from "../lib/github";
 
-const orgInfo = await github.request("GET /orgs/{org}", {
-	org: "radiokociamuzyka",
-});
-const ghZen = await github.request("GET /zen", {});
-const ghRepos = await github.request("GET /orgs/{org}/repos", {
-	org: "radiokociamuzyka",
-});
+const [{ login, description }, { data: zen }, { data: repos }] =
+	await Promise.all([
+		organization(),
+		github.request("GET /zen"),
+		github.request("GET /orgs/{org}/repos", {
+			org: "radiokociamuzyka",
+			sort: "created",
+			per_page: 100,
+		}),
+	]);
 
-export function GET(_context: APIContext) {
-	return rss({
-		// `<title>` field in output xml
-		title: orgInfo.data.login,
-		// `<description>` field in output xml
-		description: `${orgInfo.data.description}`,
-		// Pull in your project "site" from the endpoint context
-		// https://docs.astro.build/en/reference/api-reference/#site
-		site: `https://radiokociamuzyka.github.io/`,
-		// Array of `<item>`s in output xml
-		// See "Generating items" section for examples using content collections and glob imports
-		items: ghRepos.data.map((x) => ({
-			title: `${x.owner.login}/${x.name}`,
-			link: `${x.clone_url}`,
-			pubDate: new Date(`${x.created_at}`),
-			description: `${x.description}`,
-			categories: x.topics,
+export const GET = ({ site }: APIContext) =>
+	rss({
+		title: login,
+		description: `${description}`,
+		site: `${site}`,
+		items: repos.map((repo) => ({
+			title: repo.full_name,
+			link: repo.html_url,
+			pubDate: new Date(`${repo.created_at}`),
+			description: repo.description ?? undefined,
+			categories: repo.topics,
 		})),
-		// (optional) inject custom xml
-		customData: `<zen>${ghZen.data}</zen>`,
+		customData: `<zen>${zen}</zen>`,
 	});
-}
