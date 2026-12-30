@@ -62,9 +62,12 @@ test("the bar and the menu hold the same links", async ({ page }) => {
 			.evaluateAll((all) =>
 				all.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`),
 			);
-	const bar = await links(".navbar-menu a:not(.navbar-link)");
+	const bar = await links(".navbar-menu a:not(.navbar-link, [hreflang])");
 	expect(bar.length).toBeGreaterThan(0);
 	expect(bar).toEqual(await links("#menu li a"));
+	const languages = await links(".navbar-menu a[hreflang]");
+	expect(languages).toHaveLength(1);
+	expect(languages).toEqual(await links("#menu a[hreflang]"));
 });
 
 test("nothing leads to a domain that is not ours", async ({ page }) => {

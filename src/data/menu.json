@@ -1,28 +1,44 @@
 [
 	{
-		"label": "Radio Kocia Muzyka",
+		"label": null,
 		"list": [
-			{ "title": "Home", "href": "/" },
 			{
-				"title": "Documentation",
+				"word": "home",
+				"href": "/"
+			},
+			{
+				"word": "documentation",
 				"href": "https://radiokociamuzyka.readthedocs.io"
 			}
 		]
 	},
 	{
-		"label": "More",
+		"label": "more",
 		"list": [
-			{ "title": "About" },
-			{ "title": "Questboard" },
-			{ "title": "Contact" },
 			{
-				"title": "Report an issue",
+				"word": "about"
+			},
+			{
+				"word": "questboard"
+			},
+			{
+				"word": "contact"
+			},
+			{
+				"word": "issues",
 				"href": "https://github.com/radiokociamuzyka/radiokociamuzyka.github.io/issues"
 			}
 		]
 	},
 	{
-		"label": "Account",
-		"list": [{ "title": "Sign up" }, { "title": "Log in" }]
+		"label": "account",
+		"list": [
+			{
+				"word": "signup"
+			},
+			{
+				"word": "login"
+			}
+		]
 	}
 ]

@@ -13,7 +13,6 @@
 			"!**/*.{yml,yaml}",
 			"!src/*_copy",
 			"!src/views",
-			"!src/locales.js",
 			"!src/registerServiceWorker.js"
 		]
 	},

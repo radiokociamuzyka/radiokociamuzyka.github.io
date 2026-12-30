@@ -54,7 +54,7 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] The old frontend brought in file by file (`dev/Sett`), sorted into changes
 - [x] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package
 - [x] Links that lead nowhere closed (Q8)
-- [ ] `add-languages`: English and Polish, the words from `RKM_public`
+- [x] `add-languages`: English and Polish, the words from `RKM_public`
 - [ ] `add-entrance-gate`: the emoji cloud and a notice on the first visit
 - [ ] `add-place-icons`: pixelated icons of the collective's other places (Q6)
 - [ ] `add-offline`: visited pages without a network
