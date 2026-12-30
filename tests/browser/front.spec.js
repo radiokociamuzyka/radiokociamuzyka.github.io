@@ -67,6 +67,12 @@ test("the bar and the menu hold the same links", async ({ page }) => {
 	expect(bar).toEqual(await links("#menu li a"));
 });
 
+test("nothing leads to a domain that is not ours", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.locator('a[href*="radiokociamuzyka.pl"]')).toHaveCount(0);
+	await expect(page.locator(".navbar-end a[disabled]")).toHaveCount(2);
+});
+
 test.describe("repositories", () => {
 	test("tabs and search narrow the list", async ({ page }) => {
 		await page.goto("/");

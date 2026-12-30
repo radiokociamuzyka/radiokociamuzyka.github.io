@@ -8,7 +8,7 @@ const [main, more, account] = menu;
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
-    <a class="navbar-item" href="https://radiokociamuzyka.github.io/">
+    <a class="navbar-item" href="/">
       <img src="https://avatars.githubusercontent.com/u/207432944?s=200&v=4" alt="Radio Kocia Muzyka" style="height: 100%;">
     </a>
 
@@ -40,7 +40,7 @@ const [main, more, account] = menu;
         <div class="buttons">
           <ThemeSwitch />
           {account.list.map(({ title, href }, index) => (
-            <a class:list={["button", index === 0 ? "is-primary" : "is-light"]} href={href}>{title}</a>
+            <a class:list={["button", index === 0 ? "is-primary" : "is-light"]} href={href} disabled={!href} aria-disabled={href ? undefined : "true"}>{title}</a>
           ))}
         </div>
       </div>
@@ -48,3 +48,10 @@ const [main, more, account] = menu;
   </div>
 </nav>
 <Menu />
+
+<style>
+  /* closed until it has somewhere to lead (docs/devlog/BRAINSTORM.md, Q8) */
+  .navbar-dropdown a:not([href]) {
+    opacity: 0.5;
+  }
+</style>
