@@ -9,6 +9,9 @@ whenever it changed. Ported from save-my-chat, where it came from P_JOL_ROLL.
                closed once answered or decided; one per RR<n>, a requirement request to the
                owner (REQUESTS.md), closed once reported. Each carries a marker <!-- devlog:<key> -->, so
                a run finds its own issues again and only changes what differs.
+  sub-issues   a phase holds what its lines in TODO.md name: a Q<n>, PP<n> or RR<n>, and any
+               other issue written as #<n>; an answered one no line names goes to the phase of
+               its answer. An issue has one parent, the first phase that names it.
   the board    a project of the owner (the organization radiokociamuzyka) holding every one of them: Done when closed, In
                Progress when a phase has ticked items, Todo else. Projects need the gh scope
                "project" (gh auth refresh -s project); without it the board is skipped and said so.
@@ -231,6 +234,46 @@ def sync_issue(have: dict, key: str, wanted: dict) -> dict:
     return made
 
 
+# --- sub-issues: everything under its phase --------------------------------------------------
+
+
+def families(found: dict[int, dict], answered: dict[str, tuple[int, str]]) -> dict[str, int]:
+    """what hangs under which phase: "Q8" or "#63" -> 4"""
+    parent: dict[str, int] = {}
+    for n, one in sorted(found.items()):
+        for item in one["items"]:
+            for name in re.findall(r"\b(?:Q|PP|RR)\d+\b|(?<![\w/])#\d+\b", item):
+                parent.setdefault(name, n)
+    for name, (phase, _) in answered.items():
+        parent.setdefault(name, phase)
+    return parent
+
+
+def sync_families(parent: dict[str, int], have: dict[str, dict]):
+    under: dict[int, list[str]] = {}
+    for name, phase in parent.items():
+        under.setdefault(phase, []).append(name)
+    for phase, names in sorted(under.items()):
+        top = have.get(f"phase-{phase}")
+        if top is None:
+            continue
+        path = f"repos/{REPO}/issues/{top['number']}/sub_issues"
+        there = {one["number"] for one in gh("api", f"{path}?per_page=100")}
+        for name in names:
+            if name.startswith("#"):
+                issue = gh("api", f"repos/{REPO}/issues/{name[1:]}", quiet=True)
+                if issue is None or issue.get("pull_request"):
+                    print(f"{name}: no issue, left out of phase {phase}")
+                    continue
+            else:
+                issue = have.get(name)
+            if issue is None or issue["number"] in there:
+                continue
+            if not DRY:
+                gh("api", path, "--method", "POST", data={"sub_issue_id": issue["id"], "replace_parent": True})
+            print(f"{name}: #{issue['number']} under phase {phase}")
+
+
 # --- the board (Projects of the owner) -------------------------------------------------------
 
 
@@ -297,6 +340,7 @@ def wanted() -> tuple[list[dict], set[int], list[dict]]:
              "ticked": any("- [x]" in item for item in one["items"])}
         )
     answered = answers()
+    parent = families(found, answered)
     for kind, path, label, where in (
         ("Q", "docs/devlog/BRAINSTORM.md", "question", "BRAINSTORM"),
         ("PP", "docs/devlog/PROPOSALS.md", "proposal", "PROPOSALS"),
@@ -314,7 +358,7 @@ def wanted() -> tuple[list[dict], set[int], list[dict]]:
                 lines += ["", "---", "", f"**The owner's {'report' if kind == 'RR' else 'answer'}**, word for word ({changelog_link(phase)}):", "", answer]
             issues.append(
                 {"key": key, "title": title, "body": "\n".join(lines).strip(), "labels": ["devlog", label],
-                 "milestone": milestone_of.get(phase) if phase is not None else None,
+                 "milestone": milestone_of.get(parent.get(key)),
                  "state": "open" if is_open else "closed", "ticked": False}
             )
     return plan, complete, issues
@@ -340,6 +384,9 @@ def main():
         else:
             column = "Todo" if one["state"] == "open" else "Done"
         cards.append((issue, column))
+        if issue:
+            have[one["key"]] = issue
+    sync_families(families(phases(), answers()), have)
 
     if NO_BOARD:
         print("the board left out (--no-board): task github:devlog brings it from a terminal")
