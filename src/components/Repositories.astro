@@ -1,25 +1,27 @@
 ---
 // The panel of Aside_LeftPanel.vue (FRONTEND-www.sms.ngo), filled with real repositories.
 // Tabs and search only hide: without JavaScript the list is complete.
+import { dictionary } from "../lib/i18n";
 import type { Repository } from "../lib/organization";
 
 const { repos } = Astro.props as { repos: Repository[] };
+const words = dictionary(Astro.currentLocale).repositories;
 const tabs = [
-	["all", "All"],
-	["own", "Own work"],
-	["forks", "Forks"],
+	["all", words.all],
+	["own", words.own],
+	["forks", words.forks],
 ];
 ---
 
 <section class="panel" id="repositories" aria-labelledby="repositories-title">
-	<h2 class="panel-heading" id="repositories-title">Repositories</h2>
-	<div class="panel-tabs" role="group" aria-label="which repositories" hidden>
+	<h2 class="panel-heading" id="repositories-title">{words.title}</h2>
+	<div class="panel-tabs" role="group" aria-label={words.which} hidden>
 		{tabs.map(([tab, label]) => (
 			<button type="button" data-tab={tab} aria-pressed={tab === "all" ? "true" : "false"}>{label}</button>
 		))}
 	</div>
 	<div class="panel-block search" hidden>
-		<input class="input" type="search" placeholder="Search" aria-label="search the repositories" />
+		<input class="input" type="search" placeholder={words.search} aria-label={words.search} />
 	</div>
 	<ul>
 		{repos.map(({ name, url, description, language, topics, stars, fork, archived }) => (
@@ -31,16 +33,16 @@ const tabs = [
 					</span>
 					<span class="tags">
 						{language && <span class="tag">{language}</span>}
-						{fork && <span class="tag is-info is-light">fork</span>}
-						{archived && <span class="tag is-warning is-light">archived</span>}
+						{fork && <span class="tag is-info is-light">{words.fork}</span>}
+						{archived && <span class="tag is-warning is-light">{words.archived}</span>}
 						{stars > 0 && <span class="tag">{stars} ★</span>}
 					</span>
 				</a>
 			</li>
 		))}
 	</ul>
-	<p class="panel-block none" hidden>No repository like that.</p>
-	<p class="is-sr-only" role="status"></p>
+	<p class="panel-block none" hidden>{words.none}</p>
+	<p class="is-sr-only" role="status" data-shown={words.shown}></p>
 </section>
 
 <style>
@@ -104,7 +106,7 @@ const tabs = [
 		const items = [...panel.querySelectorAll("li")];
 		const tabs = [...panel.querySelectorAll<HTMLButtonElement>("[data-tab]")];
 		const none = panel.querySelector<HTMLElement>(".none");
-		const status = panel.querySelector('[role="status"]');
+		const status = panel.querySelector<HTMLElement>('[role="status"]');
 		let tab: Tab = "all";
 
 		const show = () => {
@@ -115,7 +117,10 @@ const tabs = [
 				if (!item.hidden) shown++;
 			}
 			if (none) none.hidden = shown > 0;
-			if (status) status.textContent = `${shown} of ${items.length} repositories shown`;
+			if (status)
+				status.textContent = (status.dataset.shown ?? "")
+					.replace("{shown}", String(shown))
+					.replace("{all}", String(items.length));
 		};
 
 		for (const button of tabs) {

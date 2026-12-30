@@ -1,4 +1,5 @@
-import { defineConfig } from "vitest/config";
+import { getViteConfig } from "astro/config";
 
-// tests/browser belongs to Playwright
-export default defineConfig({ test: { include: ["tests/*.test.js"] } });
+// The site's own Vite configuration, so tests can import whatever the pages can.
+// tests/browser belongs to Playwright.
+export default getViteConfig({ test: { include: ["tests/*.test.js"] } });

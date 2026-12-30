@@ -39,3 +39,8 @@ resources/media/*
 # Playwright
 test-results/
 playwright-report/
+
+# agent tooling is a person's own setup, made locally by `npx openspec init --tools ...`
+/.claude/
+/.agents/
+/.codex/

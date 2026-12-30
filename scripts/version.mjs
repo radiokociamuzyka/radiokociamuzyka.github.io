@@ -2,6 +2,7 @@
 //   node scripts/version.mjs sync           every other version field written from it
 //   node scripts/version.mjs bump minor     X.Y.Z bumped (major, minor or patch), then sync - used by the workflows
 //   node scripts/version.mjs bump-commit    on a branch of .github/bos.json versioning.commits: the patch bumped, then sync
+//   node scripts/version.mjs raise vX.Y.Z   on `revision`: bumped by its rule of bos.json, once per released line
 //   node scripts/version.mjs merge O A B    git merge driver: the higher version of A and B, then a three-way merge
 //   node scripts/version.mjs show           the version, for scripts
 // Ported from save-my-chat (as in the BOS core: bos flow bump-commit, merge-version).
@@ -34,6 +35,14 @@ export function next(version, kind) {
 	if (kind === "major") return `${x + 1}.0.0`;
 	if (kind === "minor") return `${x}.${y + 1}.0`;
 	return `${x}.${y}.${z + 1}`;
+}
+
+// A round that starts on a released line gets the next one; 0.7.48 after v0.7.0 is 0.8.0.
+// A line not released yet stays, so running it twice raises once.
+export function raised(version, released, kind) {
+	const [x, y] = parse(version);
+	const [a, b] = parse(released);
+	return x === a && y === b ? next(version, kind) : version;
 }
 
 // package.json or package-lock.json (its root package too).
@@ -75,6 +84,14 @@ function sync() {
 function bump(kind) {
 	const pkg = readJson(at("package.json"));
 	setVersion(at("package.json"), next(pkg.version, kind));
+	return sync();
+}
+
+function raise(tag) {
+	const { bumps, tagPrefix } = readJson(at(".github/bos.json")).versioning;
+	const { version } = readJson(at("package.json"));
+	const released = tag.slice(tagPrefix.length);
+	setVersion(at("package.json"), raised(version, released, bumps.revision));
 	return sync();
 }
 
@@ -169,12 +186,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	) {
 		const { version, files } = bump(args[0]);
 		console.log(`version: ${version} in ${files.join(", ")}`);
+	} else if (command === "raise" && args.length === 1) {
+		console.log(`version: ${raise(args[0]).version}`);
 	} else if (command === "merge" && args.length === 3) merge(...args);
 	else if (command === "show")
 		console.log(readJson(at("package.json")).version);
 	else {
 		console.error(
-			"usage: version.mjs sync | show | bump major|minor|patch | bump-commit | merge <base> <ours> <theirs>",
+			"usage: version.mjs sync | show | bump major|minor|patch | raise <tag> | bump-commit | merge <base> <ours> <theirs>",
 		);
 		process.exit(2);
 	}

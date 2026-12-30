@@ -1,0 +1,17 @@
+[
+	{
+		"name": "GitHub",
+		"href": "https://github.com/radiokociamuzyka",
+		"icon": "https://github.com/favicon.ico"
+	},
+	{
+		"name": "Read the Docs",
+		"href": "https://radiokociamuzyka.readthedocs.io/pl/latest/",
+		"icon": "https://readthedocs.org/favicon.ico"
+	},
+	{
+		"name": "Hugging Face",
+		"href": "https://huggingface.co/buckets/Sarverott/mediacontainer",
+		"icon": "https://huggingface.co/favicon.ico"
+	}
+]
