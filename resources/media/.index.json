@@ -1,0 +1,22 @@
+{
+	"type": "S3",
+	"name": "huggingface media bucket",
+	"url": "https://huggingface.co/buckets/Sarverott/mediacontainer",
+	"flags": {
+		"remote_store_delegation": true
+	},
+	"use": [
+		{
+			"path": ["cyberkitty.glb"],
+			"label": "cat",
+			"description": "the 3D cat behind every page, from the first site (May 2025)",
+			"hashes": [
+				"sha256:234b36ff95625343cd587b1bf2646714e2c1e7d43cb30693b777cee7acc5c4a7"
+			],
+			"meta": {
+				"bytes": 3076424,
+				"git": "21119db338842cd57f0e3660047b2b0a7a315449"
+			}
+		}
+	]
+}

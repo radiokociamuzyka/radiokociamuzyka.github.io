@@ -1,0 +1,26 @@
+name: checks
+
+on:
+  push:
+    branches: [development, "dev/**"]
+  pull_request:
+    branches: [development, revision, testing, releasing, main, "dev/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env: { HUSKY: "0" }
+      - run: npm run verify
+      # the pages read the GitHub API while building
+      - run: npm run build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }

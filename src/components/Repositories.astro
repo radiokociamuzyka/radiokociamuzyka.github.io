@@ -1,0 +1,133 @@
+---
+// The panel of Aside_LeftPanel.vue (FRONTEND-www.sms.ngo), filled with real repositories.
+// Tabs and search only hide: without JavaScript the list is complete.
+import type { Repository } from "../lib/organization";
+
+const { repos } = Astro.props as { repos: Repository[] };
+const tabs = [
+	["all", "All"],
+	["own", "Own work"],
+	["forks", "Forks"],
+];
+---
+
+<section class="panel" id="repositories" aria-labelledby="repositories-title">
+	<h2 class="panel-heading" id="repositories-title">Repositories</h2>
+	<div class="panel-tabs" role="group" aria-label="which repositories" hidden>
+		{tabs.map(([tab, label]) => (
+			<button type="button" data-tab={tab} aria-pressed={tab === "all" ? "true" : "false"}>{label}</button>
+		))}
+	</div>
+	<div class="panel-block search" hidden>
+		<input class="input" type="search" placeholder="Search" aria-label="search the repositories" />
+	</div>
+	<ul>
+		{repos.map(({ name, url, description, language, topics, stars, fork, archived }) => (
+			<li data-fork={String(fork)} data-text={[name, description, language, ...topics].filter(Boolean).join(" ")}>
+				<a class="panel-block" href={url}>
+					<span class="about">
+						<strong>{name}</strong>
+						{description && <span>{description}</span>}
+					</span>
+					<span class="tags">
+						{language && <span class="tag">{language}</span>}
+						{fork && <span class="tag is-info is-light">fork</span>}
+						{archived && <span class="tag is-warning is-light">archived</span>}
+						{stars > 0 && <span class="tag">{stars} ★</span>}
+					</span>
+				</a>
+			</li>
+		))}
+	</ul>
+	<p class="panel-block none" hidden>No repository like that.</p>
+	<p class="is-sr-only" role="status"></p>
+</section>
+
+<style>
+	.panel {
+		background: color-mix(in srgb, var(--bulma-scheme-main) 82%, transparent);
+	}
+
+	.panel-heading {
+		background: var(--bulma-scheme-main-ter);
+		color: var(--bulma-text-strong);
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	.panel-tabs button {
+		padding: 0.5em;
+		border-bottom: 1px solid var(--bulma-border);
+		margin-bottom: -1px;
+		cursor: pointer;
+	}
+
+	.panel-tabs button[aria-pressed="true"] {
+		border-bottom-color: var(--bulma-link-text);
+		color: var(--bulma-link-text);
+	}
+
+	li a.panel-block {
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.about {
+		display: grid;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.tags {
+		flex-shrink: 0;
+		justify-content: flex-end;
+		margin: 0;
+	}
+
+	@media (max-width: 480px) {
+		li a.panel-block {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+	}
+</style>
+
+<script>
+	import { fits, type Tab } from "../lib/filter";
+
+	const panel = document.getElementById("repositories");
+	const search = panel?.querySelector("input");
+	if (panel && search) {
+		const items = [...panel.querySelectorAll("li")];
+		const tabs = [...panel.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+		const none = panel.querySelector<HTMLElement>(".none");
+		const status = panel.querySelector('[role="status"]');
+		let tab: Tab = "all";
+
+		const show = () => {
+			let shown = 0;
+			for (const item of items) {
+				const { text = "", fork } = item.dataset;
+				item.hidden = !fits({ text, fork: fork === "true" }, tab, search.value);
+				if (!item.hidden) shown++;
+			}
+			if (none) none.hidden = shown > 0;
+			if (status) status.textContent = `${shown} of ${items.length} repositories shown`;
+		};
+
+		for (const button of tabs) {
+			button.addEventListener("click", () => {
+				tab = button.dataset.tab as Tab;
+				for (const one of tabs) one.setAttribute("aria-pressed", String(one === button));
+				show();
+			});
+		}
+		search.addEventListener("input", show);
+		for (const part of panel.querySelectorAll<HTMLElement>(".panel-tabs, .search")) part.hidden = false;
+		// a browser going back fills the field again by itself
+		if (search.value) show();
+	}
+</script>
