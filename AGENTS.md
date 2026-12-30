@@ -62,7 +62,7 @@ Manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
 ## Layout
 
 ```
-src/pages/       routes: index, 404, rss.xml, and the empty llms.txt and robots.txt
+src/pages/       routes: index, 404, error/<code>, rss.xml, llms.txt, robots.txt
 src/layouts/     the page shell, reads the organization's description
 src/components/  the navigation bar, the welcome block, the cat behind the page
 src/lib/         cat.ts (the three.js scene), poses.ts (its pose per part of the page)

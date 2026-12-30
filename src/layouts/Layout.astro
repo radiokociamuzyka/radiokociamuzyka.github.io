@@ -23,6 +23,8 @@ const { description } = await organization();
 		<link rel="icon" href="https://avatars.githubusercontent.com/u/207432944?s=64&v=4" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		{!slide && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+		<link rel="alternate" type="application/rss+xml" title="Radio Kocia Muzyka" href="/rss.xml" />
 		<title>{title}</title>
 		{slide ? <meta name="robots" content="noindex" /> : <RememberedTheme />}
 	</head>
