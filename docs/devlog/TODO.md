@@ -29,7 +29,7 @@ In `radiokociamuzyka/.github`:
 
 Here:
 
-- [ ] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
+- [x] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
 - [ ] Repositories and activity shown from that JSON
 
 ## Phase 3: the members' share
