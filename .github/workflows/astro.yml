@@ -1,10 +1,9 @@
 name: Deploy to GitHub Pages
 
+# The site is what stands on `releasing`; a merge into `main` afterwards tags it (release.yml).
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
-    branches: [ main ]
+    branches: [releasing]
   # Once a week, so what the pages read from GitHub stays fresh (Q3); the first of a month: "23 5 1 * *"
   schedule:
     - cron: "23 5 * * 1"
@@ -17,6 +16,11 @@ permissions:
   pages: write
   id-token: write
 
+# one deploy at a time, the running one finishes
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   # what npm knows against the dependencies, in the summary of the run; it does not stop the deploy
   audit:
@@ -25,6 +29,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with: { ref: releasing }
       - name: npm audit
         run: |
           code=0
@@ -39,6 +44,9 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
+        with:
+          ref: releasing # the weekly run starts from main
+          fetch-depth: 0 # the pages count the releases
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         env:

@@ -4,12 +4,15 @@ import { expect, test } from "vitest";
 const read = (path) =>
 	readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("the branch the loop releases from is the one that deploys the site", () => {
+const pushed = (workflow) =>
+	/push:\s+branches: \[ *([\w-]+) *\]/.exec(
+		read(`.github/workflows/${workflow}.yml`),
+	)?.[1];
+
+test("the last station before the canon deploys the site, the canon releases it", () => {
 	const { loop } = JSON.parse(read(".github/bos.json"));
-	const [, deploys] = /push:\s+branches: \[ *([\w-]+) *\]/.exec(
-		read(".github/workflows/astro.yml"),
-	);
-	expect(deploys).toBe(loop.release);
+	expect(loop.directions[pushed("astro")]).toContain(loop.release);
+	expect(pushed("release")).toBe(loop.release);
 	expect(loop.stations).toContain(loop.release);
 });
 
