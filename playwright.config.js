@@ -27,6 +27,8 @@ export default defineConfig({
 			name: "firefox",
 			use: {
 				browserName: "firefox",
+				// on GitHub on a virtual screen (xvfb-run): without any it has no WebGL there
+				headless: !process.env.CI,
 				// Firefox refuses WebGL without a graphics card unless told otherwise
 				launchOptions: {
 					firefoxUserPrefs: { "webgl.force-enabled": true },

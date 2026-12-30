@@ -43,5 +43,5 @@ jobs:
         env: { ENGINE: "${{ matrix.engine }}" }
       - run: npm run build
         env: { GITHUB_TOKEN: "${{ github.token }}" }
-      - run: npx playwright test --project="$ON"
+      - run: xvfb-run --auto-servernum npx playwright test --project="$ON"
         env: { ON: "${{ matrix.on }}" }
