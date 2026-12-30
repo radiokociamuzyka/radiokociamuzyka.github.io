@@ -38,3 +38,8 @@ A project of the scope `radiokociamuzyka` in a BOS workshop
 deploys the site. The loop is in [.github/bos.json](.github/bos.json)
 (`task flow` explains it), the plan in [docs/devlog/](docs/devlog/README.md),
 the rules for agents in [AGENTS.md](AGENTS.md).
+
+## License
+
+[CC BY-NC-SA 4.0](LICENSE): share and adapt it with credit to
+radiokociamuzyka, not commercially, and under the same license.

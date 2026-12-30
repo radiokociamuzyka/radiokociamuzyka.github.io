@@ -11,7 +11,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] `checks.yml` and dependabot aimed at `development`
 - [x] `development`, `revision`, `testing`, `releasing` brought level with `main` (RR1)
 - [x] The devlog on GitHub: milestones and issues
-- [ ] A license (Q1)
+- [x] A license, CC BY-NC-SA 4.0 (Q1)
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
 
 ## Phase 1: the cat in the background
