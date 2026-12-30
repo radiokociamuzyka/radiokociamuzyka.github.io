@@ -51,4 +51,11 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 - [x] `add-repository-panel`: the organization's repositories, filtered and searched, with figures
 - [x] `add-ascii-cat`: the cat in letters on the 404 page
 - [x] `add-crt-error-pages`: error codes with http.cat's pictures and a quotation, the cats on an old green screen
-- [ ] The rest of the plan, each when it is taken
+- [x] The old frontend brought in file by file (`dev/Sett`), sorted into changes
+- [ ] The base and the brought files on one approach: leftovers, unused packages, Bulma from the package
+- [ ] Links that lead nowhere closed (Q8)
+- [ ] `add-languages`: English and Polish, the words from `RKM_public`
+- [ ] `add-entrance-gate`: the emoji cloud and a notice on the first visit
+- [ ] `add-place-icons`: pixelated icons of the collective's other places (Q6)
+- [ ] `add-offline`: visited pages without a network
+- [ ] `add-embeds`: posts, films and a calendar, loaded on request (Q7)

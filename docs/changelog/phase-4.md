@@ -24,3 +24,12 @@ texts, calendars and accounts.
 
 **Decision:** the other way round than above: a merge into `releasing` tags and releases,
 a merge into `main` deploys the site. The error pages are seen and go live as 0.7.0.
+
+## 2026-12-30, the old frontend brought in
+
+> now back to our website: i brought old parts from that project i mentioned earlier, it all has to be first commited as in my dev branch commit-per-file-allchanges and then when it will be PRed into your dev branch you will merge it, deconstruct it in separed PR branch of feachering the plan inside openspec concepts (btw init openspec if you does not harvest yet full potential of it here). after we bring that procedures that leads us into `development` only then we create all identified issue we can spot as single topic there, then PRs with own branches etc. after all merge all that will be required, next one time you stops i want you to notice me that something hangs in there. all required questions included. goodluck and have a fun! (PS: old files i now gives you has to be rewritten and both base code we have here and that canibalise has to bring unified approach, for more reference look at "/home/sarverott/__WORKSHOP/forge/silesiamakerspace/FRONTEND-www.sms.ngo" where i place local clone of it). thanks in advance
+
+**Decision:** the files came in on `dev/Sett`, one commit each. Five OpenSpec changes hold the
+plan. The one approach is Astro with small scripts, Vue leaves. Every topic gets an issue once
+the plan stands on `development`. "merge all that will be required" is read as: up to
+`development`; `releasing` and `main` wait for a word.

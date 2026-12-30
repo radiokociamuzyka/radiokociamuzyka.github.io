@@ -36,3 +36,6 @@ operations:
   archive:
     guidance:
       - Archive after the change's pull request landed and Sett has seen it; name the specs changed.
+githubCopilot:
+  cloudAgent: false
+skillsScope: project
