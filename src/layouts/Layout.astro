@@ -42,6 +42,7 @@ const { description } = await organization();
 				navigator.serviceWorker.register("/sw.js").catch(() => {
 					// refused by the browser: the site works as before, only not offline
 				});
+				navigator.serviceWorker.ready.then(({ active }) => active?.postMessage("open"));
 			}
 		</script>
 	</body>

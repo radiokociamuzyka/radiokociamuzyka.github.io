@@ -23,26 +23,29 @@ async function keepPage(url) {
 	const files = new Set(
 		(await response.clone().text()).match(/\/_astro\/[\w.~-]+/g),
 	);
-	await keep(url, response);
 	await Promise.all(
 		[...files].map(async (file) => {
 			const answer = (await caches.match(file)) ? null : await fetch(file);
 			if (answer?.ok) await keep(file, answer);
 		}),
 	);
+	await keep(url, response); // last: a kept page has its files
 }
 
 self.addEventListener("install", (event) => {
 	self.skipWaiting();
+	event.waitUntil(Promise.allSettled(FRONT.map(keepPage)));
+});
+
+// A page says it is open (src/layouts/Layout.astro). One that was loaded before the worker could
+// see it is kept now. The worker cannot find such pages by itself: while they load, Firefox
+// does not name them.
+self.addEventListener("message", (event) => {
+	const { pathname } = new URL(event.source.url);
 	event.waitUntil(
 		(async () => {
-			// the page that brought the worker was loaded before it
-			const open = await self.clients.matchAll({ includeUncontrolled: true });
-			const pages = new Set([
-				...FRONT,
-				...open.map(({ url }) => new URL(url).pathname),
-			]);
-			await Promise.allSettled([...pages].map(keepPage));
+			if (!(await caches.match(pathname))) await keepPage(pathname);
+			await self.clients.claim();
 		})(),
 	);
 });
