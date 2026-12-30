@@ -63,3 +63,12 @@ On pull request 14:
 - Two rules besides the license: GitHub Pages is not for a site whose focus is
   advertising or commercial transactions (GitHub's acceptable use policies and
   Pages limits), and ad or tracking tags in the EU need the visitor's consent first.
+
+## 2026-12-30, the merges
+
+> yep, merge them all mentioned by you there, for huggingface bucket access you can just read it there, as for writing i will take stuff into there for you, but for future needs we will aventuly will have bring first draft of `.env.example` file
+
+**Decision:** pull requests 23, 22 and 17 merged into `dev/Cleo`, 6 into
+`development`, and the watcher (pull request 2 of `radiokociamuzyka/.github`) into
+`main` there. Agents read the media container; writing to it is Sett's (RR2). A first
+draft of `.env.example` comes as its own pull request.

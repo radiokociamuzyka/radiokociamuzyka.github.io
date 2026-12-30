@@ -12,6 +12,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] `development`, `revision`, `testing`, `releasing` brought level with `main` (RR1)
 - [x] The devlog on GitHub: milestones and issues
 - [x] A license, CC BY-NC-SA 4.0 (Q1)
+- [ ] A first draft of `.env.example`
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
 
 ## Phase 1: the cat in the background
