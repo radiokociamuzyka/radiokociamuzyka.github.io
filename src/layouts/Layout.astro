@@ -1,10 +1,10 @@
 ---
 import "../assets/main.css";
-import { Octokit } from "@octokit/core";
+import CatBackground from "../components/CatBackground.astro";
 import Topnavs from "../components/topnavs.astro";
-const octokit = new Octokit({});
+import { github } from "../lib/github";
 
-const orgInfo = await octokit.request("GET /orgs/{org}", {
+const orgInfo = await github.request("GET /orgs/{org}", {
 	org: "radiokociamuzyka",
 });
 ---
@@ -20,6 +20,7 @@ const orgInfo = await octokit.request("GET /orgs/{org}", {
 		<title>Radio Kocia Muzyka on GitHub</title>
 	</head>
 	<body>
+		<CatBackground />
 		<Topnavs></Topnavs>
 		<slot />
 	</body>

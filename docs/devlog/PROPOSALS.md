@@ -1,0 +1,6 @@
+# PROPOSALS: ideas for debate
+
+Ideas anyone may propose, `## PP<n>. <title>`. The owner decides them in
+[ORDERS.md](ORDERS.md). Numbers are given once and never reused.
+
+No proposal is open.
