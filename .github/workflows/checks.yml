@@ -23,3 +23,4 @@ jobs:
       - run: npm run verify
       # the pages read the GitHub API while building
       - run: npm run build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
