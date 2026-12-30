@@ -11,7 +11,7 @@
 			"**",
 			"!**/*.md",
 			"!**/*.{yml,yaml}",
-			"!src/*_copy",
+			"!src/components_copy",
 			"!src/views"
 		]
 	},
