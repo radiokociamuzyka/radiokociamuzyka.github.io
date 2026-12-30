@@ -45,7 +45,7 @@ One functionality is one OpenSpec change; the order and the sources: [openspec/P
 
 - [x] OpenSpec adopted, the plan of the rescue
 - [x] `add-theme-switch`: light and dark, remembered
-- [ ] `add-menu`: the burger opens a menu written as data
+- [x] `add-menu`: the burger opens a menu written as data
 - [ ] `add-repository-panel`: the organization's repositories, filtered and searched, with figures
 - [ ] `add-ascii-cat`: the cat in letters on the 404 page
 - [ ] The rest of the plan, each when it is taken

@@ -1,0 +1,66 @@
+---
+// The burger's menu, from NavbarBurger.vue and NavbarBurgerModal.vue of FRONTEND-www.sms.ngo.
+// A popover: the browser opens and closes it, no script is needed.
+import menu from "../data/menu.json";
+import ThemeSwitch from "./ThemeSwitch.astro";
+---
+
+<div id="menu" class="box" popover aria-label="menu">
+	<header>
+		<p class="title is-5">Menu</p>
+		<ThemeSwitch />
+		<button class="delete is-medium" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="close"></button>
+	</header>
+	<nav class="menu">
+		{
+			menu.map(({ label, list }) => (
+				<>
+					<p class="menu-label">{label}</p>
+					<ul class="menu-list">
+						{list.map(({ title, href }) => (
+							<li>
+								<a href={href}>{title}</a>
+							</li>
+						))}
+					</ul>
+				</>
+			))
+		}
+	</nav>
+</div>
+
+<style>
+	/* Bulma's .box says display, which wins over the browser's own rule for a closed popover */
+	#menu:not(:popover-open) {
+		display: none;
+	}
+
+	#menu {
+		width: min(22rem, 100vw - 2rem);
+		max-height: calc(100dvh - 2rem);
+		overflow-y: auto;
+		margin: 1rem 1rem auto auto;
+		color: var(--bulma-text);
+		border: 1px solid var(--bulma-border);
+	}
+
+	#menu::backdrop {
+		background: rgb(0 0 0 / 60%);
+	}
+
+	header {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+	}
+
+	header .title {
+		flex: 1;
+		margin: 0;
+	}
+
+	a:not([href]) {
+		opacity: 0.5;
+	}
+</style>
