@@ -25,12 +25,16 @@ The navigation bar SHALL hold a button that turns a dark page light and a light 
 - **THEN** the page becomes light at once and the button shows the moon
 
 ### Requirement: The choice is remembered
-The page SHALL open in the theme chosen last in this browser, without showing the other one first.
+The page SHALL open in the theme chosen last in this browser, without showing the other one first. Error pages SHALL always be dark, SHALL NOT show the button and SHALL NOT forget the choice.
 
 #### Scenario: Coming back
-- **WHEN** a visitor who chose light opens any page of the site again
+- **WHEN** a visitor who chose light opens the front page again
 - **THEN** it is light from the first moment
 
 #### Scenario: Storage is refused
 - **WHEN** the browser does not let the page store anything
 - **THEN** the button still switches the theme for the open page
+
+#### Scenario: Past an error page
+- **WHEN** a visitor who chose light comes to an error page and goes back to the front page
+- **THEN** the error page is dark and the front page is light
