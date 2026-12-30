@@ -12,4 +12,4 @@
 - [x] 3.1 Tests of the row's movement and of the codes
 - [x] 3.2 In a browser: phone, reduced motion, no JavaScript, both directions
 - [x] 3.3 `task verify`, `task build`
-- [ ] 3.4 Sett has seen how it looks
+- [x] 3.4 Sett has seen how it looks

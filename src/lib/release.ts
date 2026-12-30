@@ -1,7 +1,7 @@
 // Which release this build belongs to, read from git while the site is built.
 import { execFileSync } from "node:child_process";
 
-// Each release is one merge on `releasing`, which the site is built from: the count grows by
+// Each release is one merge on `main`, which the site is built from: the count grows by
 // one per release and stays the same in the weekly rebuild. 0 where there is no git.
 export function releases(): number {
 	try {

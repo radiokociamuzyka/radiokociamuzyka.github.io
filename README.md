@@ -36,7 +36,7 @@ the environment or from `.env` ([.env.example](.env.example)).
 A project of the scope `radiokociamuzyka` in a BOS workshop
 (`forge/radiokociamuzyka/radiokociamuzyka.github.io`). Work happens on
 `development` or your own `dev/<name>`, never on `main`: a merge into
-`releasing` deploys the site, one into `main` tags and releases it. The loop is in [.github/bos.json](.github/bos.json)
+`releasing` tags and releases it, one into `main` deploys the site. The loop is in [.github/bos.json](.github/bos.json)
 (`task flow` explains it), the plan in [docs/devlog/](docs/devlog/README.md),
 the rules for agents in [AGENTS.md](AGENTS.md).
 

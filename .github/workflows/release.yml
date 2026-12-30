@@ -1,10 +1,10 @@
 name: release
 
-# The loop reached main: the version of package.json is tagged and released on GitHub.
-# The site itself was deployed already, when the same files landed on `releasing` (astro.yml).
+# The loop reached `releasing`: the version of package.json is tagged and released on GitHub.
+# The site is deployed after that, when the same files land on `main` (astro.yml).
 on:
   push:
-    branches: [main]
+    branches: [releasing]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/releasing'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
