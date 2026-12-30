@@ -1,0 +1,39 @@
+---
+// The row of figures of StatsSection.vue (FRONTEND-www.sms.ngo).
+const { figures } = Astro.props as {
+	figures: [label: string, value: number][];
+};
+---
+
+<dl class="level">
+	{figures.map(([label, value]) => (
+		<div class="level-item has-text-centered">
+			<dt class="heading">{label}</dt>
+			<dd class="title">{value}</dd>
+		</div>
+	))}
+</dl>
+
+<style>
+	dl {
+		padding: 1rem;
+		background: color-mix(in srgb, var(--bulma-scheme-main) 82%, transparent);
+		border-radius: var(--bulma-radius-large);
+	}
+
+	@media (max-width: 768px) {
+		dl {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+
+		.level-item:not(:last-child) {
+			margin-bottom: 0;
+		}
+	}
+
+	.level-item {
+		flex-direction: column;
+	}
+</style>

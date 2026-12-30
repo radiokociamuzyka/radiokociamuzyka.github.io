@@ -1,0 +1,37 @@
+schema: spec-driven
+
+# The rules of the work an agent cannot infer from the code. AGENTS.md describes the codebase and the flow.
+context: |
+  radiokociamuzyka.github.io is a static Astro site on GitHub Pages. Read AGENTS.md first.
+  - One functionality is one change, one branch dev-<Name>/<type>/<topic> from dev/<name>, one pull
+    request that carries its OpenSpec change. A push to main deploys; agents never merge there.
+  - Static hosting: no server code, no query strings on the server, everything known at build time.
+  - The page is complete without JavaScript. Scripts add to it and may fail without taking anything away.
+  - Astro and small scripts first; Vue only where a component keeps real state in the browser.
+  - Bulma gives the look; its variables carry the theme, no fixed colours where a variable exists.
+  - No new third party is asked for anything before the visitor wants it; Bulma's CDN, GitHub's
+    avatars and the media container are the ones there are.
+  - Media live in the bucket named by resources/media/.index.json.
+  - From FRONTEND-www.sms.ngo come functions, never its name, logos, yellow branding, texts,
+    calendars or accounts.
+
+rules:
+  proposal:
+    - Name the file of FRONTEND-www.sms.ngo it comes from, and what of it is left behind.
+    - State what is out of scope.
+  specs:
+    - Describe what a visitor sees and can do; no function, class or file names.
+    - Say what happens without JavaScript, by keyboard, and with reduced motion where it applies.
+  design:
+    - Record decisions with the alternative that was not taken and why.
+  tasks:
+    - End with a verification group - tests, `task verify`, `task build`, a look in a browser.
+    - Do not include committing, pushing or releasing as tasks.
+
+operations:
+  apply:
+    guidance:
+      - Tick each task as it is done; say what was verified and what was not.
+  archive:
+    guidance:
+      - Archive after the change's pull request landed and Sett has seen it; name the specs changed.
