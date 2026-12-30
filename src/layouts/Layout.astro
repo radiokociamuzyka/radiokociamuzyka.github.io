@@ -1,6 +1,7 @@
 ---
 import "../assets/main.css";
 import CatBackground from "../components/CatBackground.astro";
+import Footer from "../components/Footer.astro";
 import Topnavs from "../components/topnavs.astro";
 import { github } from "../lib/github";
 
@@ -29,5 +30,6 @@ const orgInfo = await github.request("GET /orgs/{org}", {
 		<CatBackground />
 		<Topnavs></Topnavs>
 		<slot />
+		<Footer />
 	</body>
 </html>
