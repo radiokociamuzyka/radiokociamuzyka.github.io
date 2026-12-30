@@ -9,10 +9,10 @@ const pushed = (workflow) =>
 		read(`.github/workflows/${workflow}.yml`),
 	)?.[1];
 
-test("the last station before the canon deploys the site, the canon releases it", () => {
+test("the last station before the canon releases, the canon deploys the site", () => {
 	const { loop } = JSON.parse(read(".github/bos.json"));
-	expect(loop.directions[pushed("astro")]).toContain(loop.release);
-	expect(pushed("release")).toBe(loop.release);
+	expect(loop.directions[pushed("release")]).toContain(loop.release);
+	expect(pushed("astro")).toBe(loop.release);
 	expect(loop.stations).toContain(loop.release);
 });
 

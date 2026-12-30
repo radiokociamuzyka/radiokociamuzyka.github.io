@@ -4,7 +4,7 @@ schema: spec-driven
 context: |
   radiokociamuzyka.github.io is a static Astro site on GitHub Pages. Read AGENTS.md first.
   - One functionality is one change, one branch dev-<Name>/<type>/<topic> from dev/<name>, one pull
-    request that carries its OpenSpec change. A merge into releasing deploys, one into main releases;
+    request that carries its OpenSpec change. A merge into releasing tags a release, one into main deploys;
     agents move neither unasked.
   - Static hosting: no server code, no query strings on the server, everything known at build time.
   - The page is complete without JavaScript. Scripts add to it and may fail without taking anything away.

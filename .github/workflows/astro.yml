@@ -1,9 +1,9 @@
 name: Deploy to GitHub Pages
 
-# The site is what stands on `releasing`; a merge into `main` afterwards tags it (release.yml).
+# The site is what stands on `main`; it was tagged and released before, on `releasing` (release.yml).
 on:
   push:
-    branches: [releasing]
+    branches: [main]
   # Once a week, so what the pages read from GitHub stays fresh (Q3); the first of a month: "23 5 1 * *"
   schedule:
     - cron: "23 5 * * 1"
@@ -29,7 +29,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-        with: { ref: releasing }
+        with: { ref: main }
       - name: npm audit
         run: |
           code=0
@@ -45,7 +45,7 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
         with:
-          ref: releasing # the weekly run starts from main
+          ref: main # by hand from another branch too
           fetch-depth: 0 # the pages count the releases
       - name: Install, build, and upload your site
         uses: withastro/action@v6

@@ -19,3 +19,8 @@ texts, calendars and accounts.
 `releasing` deploys the site, a merge into `main` tags and releases it. Pull requests into
 `testing` run the page in a real browser. The error pages are the change
 `add-crt-error-pages`; Sett looks at them before they travel on.
+
+> alright then, so release happends around `releasing` branch and deployment happends now around `main` branch, right? small switch here solves that in my opinion. bring that into live production there, i love it! (yes, i saw that all XD)
+
+**Decision:** the other way round than above: a merge into `releasing` tags and releases,
+a merge into `main` deploys the site. The error pages are seen and go live as 0.7.0.
