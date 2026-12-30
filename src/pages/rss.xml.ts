@@ -1,14 +1,12 @@
 import rss from "@astrojs/rss";
-import { Octokit } from "@octokit/core";
 import type { APIContext } from "astro";
+import { github } from "../lib/github";
 
-const ghHook = new Octokit({});
-
-const orgInfo = await ghHook.request("GET /orgs/{org}", {
+const orgInfo = await github.request("GET /orgs/{org}", {
 	org: "radiokociamuzyka",
 });
-const ghZen = await ghHook.request("GET /zen", {});
-const ghRepos = await ghHook.request("GET /orgs/{org}/repos", {
+const ghZen = await github.request("GET /zen", {});
+const ghRepos = await github.request("GET /orgs/{org}/repos", {
 	org: "radiokociamuzyka",
 });
 

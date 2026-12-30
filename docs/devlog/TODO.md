@@ -12,6 +12,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] `development`, `revision`, `testing`, `releasing` brought level with `main` (RR1)
 - [x] The devlog on GitHub: milestones and issues
 - [x] A license, CC BY-NC-SA 4.0 (Q1)
+- [ ] A first draft of `.env.example`
 - [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
 
 ## Phase 1: the cat in the background
@@ -24,12 +25,12 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 
 In `radiokociamuzyka/.github`:
 
-- [ ] A scheduled workflow: gitrecon from git at a pinned tag, repositories and events as JSON on the branch `data`, daily (Q2)
+- [x] A scheduled workflow: gitrecon from git at a pinned tag, repositories and events as JSON on the branch `data`, daily (Q2)
 - [ ] Community files for every repository: CONTRIBUTING (Q5), SECURITY, CODE_OF_CONDUCT
 
 Here:
 
-- [ ] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
+- [x] The site rebuilt weekly, `npm audit` reported by the same run (Q3)
 - [ ] Repositories and activity shown from that JSON
 
 ## Phase 3: the members' share

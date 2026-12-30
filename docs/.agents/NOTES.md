@@ -35,3 +35,10 @@ Findings, newest on top, dated. People answer in `docs/devlog/`, not here.
 - The front page is one screen high, so only the first pose shows until it has
   something to scroll.
 - Seen in headless Chromium with software rendering, not on a real graphics card.
+
+## 2026-12-30 · Cleo · phase 2: the watcher runs
+
+- First run on GitHub by hand, 35 seconds, green: branch `data` of
+  `radiokociamuzyka/.github` holds 18 public repositories and the events of
+  November and December. The run by schedule (04:17 UTC) is not seen yet.
+- Read it from `https://raw.githubusercontent.com/radiokociamuzyka/.github/data/repos.json`.
