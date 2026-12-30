@@ -35,5 +35,11 @@ export const test = base.extend({
 
 export const phone = { width: 390, height: 844 };
 
+// on a narrow screen the links and switches of the bar stand in the burger's menu
+export async function openMenu(page) {
+	const burger = page.locator(".navbar-burger");
+	if (await burger.isVisible()) await burger.click();
+}
+
 export const fitsTheScreen = (page) =>
 	page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);

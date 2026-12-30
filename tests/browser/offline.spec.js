@@ -1,7 +1,39 @@
 // The scenarios of openspec's offline.
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname } from "node:path";
 import { expect, test } from "./page";
 
 test.use({ serviceWorkers: "allow" });
+
+const types = { ".js": "text/javascript", ".css": "text/css" };
+
+// The site on a server of its own, which can be stopped: what every browser meets without a
+// network. The browsers' own offline switch is not the same thing in each of them.
+async function serve() {
+	const server = createServer(async ({ url }, response) => {
+		const { pathname } = new URL(url, "http://localhost");
+		const file = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
+		try {
+			const body = await readFile(
+				new URL(`../../dist${file}`, import.meta.url),
+			);
+			response.setHeader("content-type", types[extname(file)] ?? "text/html");
+			response.end(body);
+		} catch {
+			response.writeHead(404).end();
+		}
+	});
+	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+	return {
+		at: `http://127.0.0.1:${server.address().port}`,
+		stop: () =>
+			new Promise((resolve) => {
+				server.close(resolve);
+				server.closeAllConnections();
+			}),
+	};
+}
 
 const ready = (page) =>
 	page.evaluate(async () => {
@@ -24,18 +56,18 @@ const look = (page) =>
 
 test("visited pages open without a network, others give the front page", async ({
 	page,
-	context,
 }) => {
-	await page.goto("/pl/");
+	const { at, stop } = await serve();
+	await page.goto(`${at}/pl/`);
 	const online = await look(page);
-	await page.goto("/error/418/");
+	await page.goto(`${at}/error/418/`);
 	await ready(page);
-	await context.setOffline(true);
+	await stop();
 
 	await page.reload();
 	await expect(page.locator("h1")).toHaveText("418 I'm a teapot");
 
-	await page.goto("/pl/");
+	await page.goto(`${at}/pl/`);
 	await expect(
 		page.getByRole("heading", { name: "Repozytoria" }),
 	).toBeVisible();
@@ -44,7 +76,7 @@ test("visited pages open without a network, others give the front page", async (
 	await page.fill("#repositories input", "zzzz");
 	await expect(page.locator("#repositories .none")).toBeVisible();
 
-	await page.goto("/never/visited/");
+	await page.goto(`${at}/never/visited/`);
 	await expect(page.locator("#repositories")).toBeVisible();
 });
 
