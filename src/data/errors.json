@@ -1,0 +1,130 @@
+[
+	{
+		"code": 400,
+		"name": "Bad Request",
+		"meaning": "The request made no sense to the server.",
+		"quote": "What can be said at all can be said clearly; and whereof one cannot speak thereof one must be silent.",
+		"author": "Ludwig Wittgenstein",
+		"work": "Tractatus Logico-Philosophicus"
+	},
+	{
+		"code": 401,
+		"name": "Unauthorized",
+		"meaning": "First say who you are.",
+		"quote": "Know thyself.",
+		"author": "Delphic maxim",
+		"work": "the temple of Apollo at Delphi"
+	},
+	{
+		"code": 402,
+		"name": "Payment Required",
+		"meaning": "This one costs something.",
+		"quote": "It is not the man who has too little, but the man who craves more, that is poor.",
+		"author": "Seneca",
+		"work": "Moral Letters to Lucilius, 2"
+	},
+	{
+		"code": 403,
+		"name": "Forbidden",
+		"meaning": "It is here, and it is not for you.",
+		"quote": "Man is born free; and everywhere he is in chains.",
+		"author": "Jean-Jacques Rousseau",
+		"work": "The Social Contract"
+	},
+	{
+		"code": 404,
+		"name": "Not Found",
+		"meaning": "Nothing at this address but the cats.",
+		"quote": "And how will you enquire, Socrates, into that which you do not know?",
+		"author": "Plato",
+		"work": "Meno"
+	},
+	{
+		"code": 405,
+		"name": "Method Not Allowed",
+		"meaning": "The right door, opened the wrong way.",
+		"quote": "Act only on that maxim whereby thou canst at the same time will that it should become a universal law.",
+		"author": "Immanuel Kant",
+		"work": "Fundamental Principles of the Metaphysic of Morals"
+	},
+	{
+		"code": 408,
+		"name": "Request Timeout",
+		"meaning": "The server waited for the rest of the request, and it never came.",
+		"quote": "What then is time? If no one asks me, I know: if I wish to explain it to one that asketh, I know not.",
+		"author": "Augustine of Hippo",
+		"work": "Confessions, XI"
+	},
+	{
+		"code": 410,
+		"name": "Gone",
+		"meaning": "It was here once and will not be back.",
+		"quote": "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.",
+		"author": "Heraclitus",
+		"work": "Fragment 12"
+	},
+	{
+		"code": 418,
+		"name": "I'm a teapot",
+		"meaning": "Coffee was asked of a teapot.",
+		"quote": "Teaism is a cult founded on the adoration of the beautiful among the sordid facts of everyday existence.",
+		"author": "Okakura Kakuzō",
+		"work": "The Book of Tea"
+	},
+	{
+		"code": 429,
+		"name": "Too Many Requests",
+		"meaning": "Too much, too fast. Wait a little.",
+		"quote": "Nothing in excess.",
+		"author": "Delphic maxim",
+		"work": "the temple of Apollo at Delphi"
+	},
+	{
+		"code": 451,
+		"name": "Unavailable For Legal Reasons",
+		"meaning": "The law keeps this from being shown.",
+		"quote": "If all mankind minus one, were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.",
+		"author": "John Stuart Mill",
+		"work": "On Liberty"
+	},
+	{
+		"code": 500,
+		"name": "Internal Server Error",
+		"meaning": "Something broke inside the server.",
+		"quote": "One must still have chaos in one, to give birth to a dancing star.",
+		"author": "Friedrich Nietzsche",
+		"work": "Thus Spake Zarathustra"
+	},
+	{
+		"code": 501,
+		"name": "Not Implemented",
+		"meaning": "The server never learned to do this.",
+		"quote": "The philosophers have only interpreted the world, in various ways; the point is to change it.",
+		"author": "Karl Marx",
+		"work": "Theses on Feuerbach, XI"
+	},
+	{
+		"code": 502,
+		"name": "Bad Gateway",
+		"meaning": "Another server gave this one a bad answer.",
+		"quote": "Hell is other people.",
+		"author": "Jean-Paul Sartre",
+		"work": "No Exit"
+	},
+	{
+		"code": 503,
+		"name": "Service Unavailable",
+		"meaning": "The server is resting or has too much to do.",
+		"quote": "All the unhappiness of men arises from one single fact, that they cannot stay quietly in their own chamber.",
+		"author": "Blaise Pascal",
+		"work": "Pensées"
+	},
+	{
+		"code": 504,
+		"name": "Gateway Timeout",
+		"meaning": "Another server did not answer in time.",
+		"quote": "It is not that we have a short space of time, but that we waste much of it.",
+		"author": "Seneca",
+		"work": "On the Shortness of Life"
+	}
+]
