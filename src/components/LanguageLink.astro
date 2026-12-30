@@ -1,0 +1,14 @@
+---
+// To the same page in the other language, named in that language. Error pages have only one.
+import { dictionary, home, languages } from "../lib/i18n";
+
+const here = Astro.currentLocale ?? "en";
+const others =
+	Astro.url.pathname === home(here)
+		? languages.filter((one) => one !== here)
+		: [];
+---
+
+{others.map((one) => (
+	<a class="button" href={home(one)} hreflang={one} lang={one}>{dictionary(one).language}</a>
+))}
