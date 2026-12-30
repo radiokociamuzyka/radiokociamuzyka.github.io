@@ -18,7 +18,8 @@ export default defineConfig({
 		screenshot: "only-on-failure",
 	},
 	webServer: {
-		command: `npx astro preview --host 127.0.0.1 --port ${port}`,
+		// --ignore-lock: in the foreground for agents too, so Playwright can stop it
+		command: `npx astro preview --ignore-lock --host 127.0.0.1 --port ${port}`,
 		url: `http://127.0.0.1:${port}`,
 		reuseExistingServer: false,
 	},
