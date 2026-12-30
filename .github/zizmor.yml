@@ -1,0 +1,8 @@
+# review/security: actions by GitHub and Astro may be named by their version, any other by its hash
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "actions/*": ref-pin
+        "withastro/*": ref-pin
+        "*": hash-pin
