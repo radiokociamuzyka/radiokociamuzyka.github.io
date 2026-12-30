@@ -27,8 +27,8 @@ task verify    # Biome and tests, before a step is reported done
 task build     # the static site into dist/
 ```
 
-The build calls the GitHub API without a token, which allows 60 requests an
-hour for one address.
+The build calls the GitHub API. Without a token that is 60 requests an hour for
+one address; `GITHUB_TOKEN` in the environment raises it.
 
 ## Develop
 
