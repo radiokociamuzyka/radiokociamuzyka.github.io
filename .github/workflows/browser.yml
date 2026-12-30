@@ -30,7 +30,12 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
         env: { HUSKY: "0" }
-      - run: npx playwright install --with-deps --only-shell "$ENGINE"
+      # the runner has what Chromium and Firefox need; WebKit's libraries come from Ubuntu's
+      # servers, which hang now and then
+      - run: |
+          deps=$([ "$ENGINE" = webkit ] && echo --with-deps || true)
+          for try in 1 2 3; do timeout 180 npx playwright install $deps --only-shell "$ENGINE" && exit 0; done
+          exit 1
         env: { ENGINE: "${{ matrix.engine }}" }
       - run: npm run build
         env: { GITHUB_TOKEN: "${{ github.token }}" }

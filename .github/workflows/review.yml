@@ -36,10 +36,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with: { persist-credentials: false }
-      - name: Packages this round brings, against the known holes
-        uses: actions/dependency-review-action@v5
-        with: { fail-on-severity: high }
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: No package with a known serious hole that was not here before
+        env: { BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: |
+          serious() { # npm audit fails when it finds something: only its answer counts
+            (cd "$1" && npm audit --package-lock-only --json || true) |
+              jq -er 'if .vulnerabilities then [.vulnerabilities[] | select(.severity == "high" or .severity == "critical") | .name] | sort | join("\n") else error("no answer from npm audit") end'
+          }
+          mkdir "$RUNNER_TEMP/before"
+          for file in package.json package-lock.json; do git show "$BASE:$file" > "$RUNNER_TEMP/before/$file"; done
+          serious "$RUNNER_TEMP/before" > before.txt
+          serious . > after.txt
+          comm -13 before.txt after.txt | grep . > new.txt || true
+          echo "known before: $(grep -c . before.txt || true), new: $(grep -c . new.txt || true)"
+          if [ -s new.txt ]; then sed 's/^/::error::new serious hole: /' new.txt; exit 1; fi
       - name: The workflows
         run: pipx run zizmor==1.34.0 .github/workflows
         env: { GH_TOKEN: "${{ github.token }}" }
