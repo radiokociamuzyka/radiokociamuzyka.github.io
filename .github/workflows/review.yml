@@ -1,0 +1,80 @@
+name: review
+
+# What a round brings, looked through before it enters `revision`. Each review runs only when the
+# files it reads have changed; a skipped one counts as passed.
+on:
+  pull_request:
+    branches: [revision]
+
+permissions:
+  contents: read
+
+jobs:
+  changed:
+    name: review/changed
+    runs-on: ubuntu-latest
+    outputs:
+      security: ${{ steps.files.outputs.security }}
+      markdown: ${{ steps.files.outputs.markdown }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: files
+        env: { BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: |
+          git diff --name-only "$BASE...HEAD" > files.txt
+          has() { grep -qE "$1" files.txt && echo true || echo false; }
+          {
+            echo "security=$(has '^(package(-lock)?\.json|\.github/|\.husky/|scripts/|public/.*\.js)')"
+            echo "markdown=$(has '\.md$|^\.markdownlint|^scripts/links\.mjs')"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  security:
+    name: review/security
+    needs: changed
+    if: needs.changed.outputs.security == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - name: Packages this round brings, against the known holes
+        uses: actions/dependency-review-action@v5
+        with: { fail-on-severity: high }
+      - name: The workflows
+        run: pipx run zizmor==1.34.0 .github/workflows
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  markdown:
+    name: review/markdown
+    needs: changed
+    if: needs.changed.outputs.markdown == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+        env: { HUSKY: "0" }
+      - run: npm run review:markdown
+
+  commits:
+    name: review/commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+        env: { HUSKY: "0" }
+      - name: Every message by commitlint.config.mjs, merges left out
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          code=0
+          for one in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$one" | npx --no -- commitlint || { echo "::error::$(git log -1 --format='%h %s' "$one")"; code=1; }
+          done
+          exit $code
