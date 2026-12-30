@@ -15,7 +15,7 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 - [x] A first draft of `.env.example`
 - [x] A merge into `releasing` tags and releases, a merge into `main` deploys the site
 - [x] The page tested in a browser before it enters `testing`
-- [ ] `robots.txt` and `llms.txt` written: their routes are empty, so the site serves the 404 page there
+- [x] `robots.txt`, `llms.txt`, a sitemap, and a feed that pages announce
 
 ## Phase 1: the cat in the background
 
