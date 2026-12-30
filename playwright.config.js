@@ -23,7 +23,16 @@ export default defineConfig({
 	},
 	projects: [
 		{ name: "chromium", use: { launchOptions } },
-		{ name: "firefox", use: { browserName: "firefox" } },
+		{
+			name: "firefox",
+			use: {
+				browserName: "firefox",
+				// Firefox refuses WebGL without a graphics card unless told otherwise
+				launchOptions: {
+					firefoxUserPrefs: { "webgl.force-enabled": true },
+				},
+			},
+		},
 		{ name: "webkit", use: { browserName: "webkit" } },
 		{ name: "phone", use: { ...devices["Pixel 7"], launchOptions } },
 	],

@@ -30,10 +30,14 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
         env: { HUSKY: "0" }
-      # the runner has what Chromium and Firefox need; WebKit's libraries come from Ubuntu's
-      # servers, which hang now and then
+      # The runner has what Chromium needs. WebKit's libraries, and Mesa that draws the cat for
+      # Firefox without a graphics card, come from Ubuntu's servers, which hang now and then.
       - run: |
-          deps=$([ "$ENGINE" = webkit ] && echo --with-deps || true)
+          deps=$([ "$ENGINE" = chromium ] || echo --with-deps)
+          if [ "$ENGINE" = firefox ]; then
+            sudo timeout 120 apt-get update -q
+            sudo timeout 120 apt-get install -yq --no-install-recommends libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri
+          fi
           for try in 1 2 3; do timeout 180 npx playwright install $deps --only-shell "$ENGINE" && exit 0; done
           exit 1
         env: { ENGINE: "${{ matrix.engine }}" }
