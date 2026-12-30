@@ -16,8 +16,8 @@ versions: [ROADMAP.md](ROADMAP.md); questions: [BRAINSTORM.md](BRAINSTORM.md).
 
 ## Phase 1: the cat in the background
 
-- [ ] The old page's mechanics brought back as a component on npm's three.js
-- [ ] What the old code broke on, repaired: a missing model, fighting tweens, reduced motion
+- [x] The old page's mechanics brought back as a component on npm's three.js
+- [x] What the old code broke on, repaired: a missing model, fighting tweens, reduced motion
 
 ## Phase 2: the watcher
 

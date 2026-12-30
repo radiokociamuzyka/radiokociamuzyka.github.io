@@ -21,3 +21,17 @@ Findings, newest on top, dated. People answer in `docs/devlog/`, not here.
 - Biome cannot see that an Astro template uses an import, so `npm run format`
   (`--unsafe`) would have deleted `Layout` and `Welcome` from the pages. The two
   rules are off for `*.astro`.
+
+## 2026-12-30 · Cleo · phase 1: the cat
+
+- The source is `index.html.old` in `936c63d^`; the model is blob `21119db`,
+  unchanged. Its metadata names MV-Adapter as generator and holds no animation
+  clips, so the old code that picked a clip per section never had one to play.
+- The old loop wrote `model.position.y` and `rotation.y` every frame, over the
+  tween of the section. Now the pose moves a stand and the idle motion the cat.
+- Kept: the five poses, the lights, the RGB shift (three.js' own shader instead of
+  `@vfx-js/core`). Not brought back: the Polish texts of the sections, the loading
+  screen, the orbit controls (they were switched off once the model came).
+- The front page is one screen high, so only the first pose shows until it has
+  something to scroll.
+- Seen in headless Chromium with software rendering, not on a real graphics card.

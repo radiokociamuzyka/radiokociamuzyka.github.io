@@ -1,0 +1,40 @@
+---
+// The cat behind the page. The page is complete without it: the model (3 MB) and three.js
+// come after everything else, and not at all when the visitor saves data or has no WebGL.
+const model = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cyberkitty.glb`;
+---
+
+<div id="cat" data-model={model} aria-hidden="true"></div>
+
+<style>
+	#cat {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 1s ease;
+	}
+
+	#cat[data-ready] {
+		opacity: 1;
+	}
+</style>
+
+<script>
+	const cat = document.getElementById("cat");
+	const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+
+	if (cat?.dataset.model && !connection?.saveData) {
+		const model = cat.dataset.model;
+		const show = () =>
+			import("../lib/cat")
+				.then(({ showCat }) => showCat(cat, model))
+				.catch((error) => {
+					cat.replaceChildren();
+					console.warn("the cat did not come:", error);
+				});
+		if (document.readyState === "complete") show();
+		else window.addEventListener("load", show, { once: true });
+	}
+</script>
