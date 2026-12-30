@@ -12,8 +12,7 @@
 			"!**/*.md",
 			"!**/*.{yml,yaml}",
 			"!src/*_copy",
-			"!src/views",
-			"!src/registerServiceWorker.js"
+			"!src/views"
 		]
 	},
 	"formatter": {
