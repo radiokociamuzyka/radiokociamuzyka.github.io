@@ -10,11 +10,8 @@ on:
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # one deploy at a time, the running one finishes
 concurrency:
@@ -29,7 +26,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-        with: { ref: main }
+        with: { ref: main, persist-credentials: false }
       - name: npm audit
         run: |
           code=0
@@ -46,6 +43,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main # by hand from another branch too
+          persist-credentials: false
           fetch-depth: 0 # the pages count the releases
       - name: Install, build, and upload your site
         uses: withastro/action@v6
@@ -62,6 +60,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

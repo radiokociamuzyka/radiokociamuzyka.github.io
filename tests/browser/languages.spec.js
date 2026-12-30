@@ -1,5 +1,5 @@
 // The scenarios of openspec's languages.
-import { expect, test } from "./page";
+import { expect, openMenu, test } from "./page";
 
 test("the Polish page is Polish, search included", async ({ page }) => {
 	await page.goto("/pl/");
@@ -22,9 +22,11 @@ test.describe("without scripts", () => {
 	test.use({ javaScriptEnabled: false });
 	test("there and back by the link", async ({ page }) => {
 		await page.goto("/");
-		await page.locator(".navbar a[hreflang=pl]").click();
+		await openMenu(page);
+		await page.locator("a[hreflang=pl]:visible").click();
 		await expect(page).toHaveURL(/\/pl\/$/);
-		await page.locator(".navbar a[hreflang=en]").click();
+		await openMenu(page);
+		await page.locator("a[hreflang=en]:visible").click();
 		await expect(page).toHaveURL(/:\d+\/$/);
 	});
 });

@@ -1,0 +1,16 @@
+// review/markdown: only what makes a page read wrong. How Markdown is laid out is its writer's
+// matter, and the changelog holds Sett's words as they were written.
+{
+	"globs": ["**/*.md"],
+	"gitignore": true,
+	"config": {
+		"default": false,
+		"MD001": true, // headings step by one
+		"MD011": true, // (link)[turned around]
+		"MD042": true, // a link to nowhere
+		"MD045": true, // a picture without words
+		"MD051": true, // a link to a heading that is not there
+		"MD052": true, // a reference never defined
+		"MD056": true // a table row with too few or too many cells
+	}
+}

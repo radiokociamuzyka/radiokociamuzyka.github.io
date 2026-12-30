@@ -84,3 +84,15 @@ rewritten; only owners make new branches in those families; `main`, `development
 `releasing` take only green pull requests. `revision` takes pushes, since the workflow raises the
 version there. Every other branch is deleted once merged, 30 old ones were deleted today. What
 runs under `test/*`, `review/*` and `release/*` is PP2.
+
+### PP2
+
+Asked: "Shall I build PP2 as checks, without the mails?"
+
+> yes, ofcourse. proceede
+
+**Decision:** checks, not branches, and no mails. Into `revision`: `review/security` (packages with
+a new serious hole, the workflows by zizmor), `review/markdown`, `review/commits`. Into `testing`:
+`test/chromium`, `test/firefox`, `test/webkit`, `test/phone`. Into `releasing`:
+`release/seo-inquiry`. The rehearsal found a page that was not kept for offline when it was opened
+while the worker was being installed, and an English title on the Polish page; both are repaired.

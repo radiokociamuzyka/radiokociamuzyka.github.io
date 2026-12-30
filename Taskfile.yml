@@ -60,6 +60,18 @@ tasks:
       - npm run build
       - npm run test:browser
 
+  review:
+    desc: Markdown and its links, and the workflows' security (what review/* runs into `revision`)
+    cmds:
+      - npm run review:markdown
+      - uvx zizmor .github/workflows
+
+  seo:
+    desc: the built site as search engines meet it (release/seo-inquiry)
+    cmds:
+      - npm run build
+      - npm run seo
+
   specs:
     desc: the OpenSpec changes and specs checked strictly, then the open changes listed
     cmds:

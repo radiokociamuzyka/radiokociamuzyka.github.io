@@ -5,13 +5,14 @@ import Footer from "../components/Footer.astro";
 import RememberedTheme from "../components/RememberedTheme.astro";
 import Topnavs from "../components/topnavs.astro";
 import { organization } from "../lib/github";
-import { home, languages } from "../lib/i18n";
+import { dictionary, home, languages } from "../lib/i18n";
 
 // `slide`: an error page, always dark, with the old television behind it
-const { slide, title = "Radio Kocia Muzyka on GitHub" } = Astro.props as {
-	slide?: 1 | -1;
-	title?: string;
-};
+const { slide, title = dictionary(Astro.currentLocale).title } =
+	Astro.props as {
+		slide?: 1 | -1;
+		title?: string;
+	};
 
 const { description } = await organization();
 ---
@@ -41,6 +42,7 @@ const { description } = await organization();
 				navigator.serviceWorker.register("/sw.js").catch(() => {
 					// refused by the browser: the site works as before, only not offline
 				});
+				navigator.serviceWorker.ready.then(({ active }) => active?.postMessage("open"));
 			}
 		</script>
 	</body>

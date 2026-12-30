@@ -15,7 +15,9 @@
 		"check": "biome check .",
 		"format": "biome check --write --unsafe",
 		"test": "vitest run",
-		"test:browser": "playwright test",
+		"test:browser": "playwright test --project=chromium",
+		"review:markdown": "markdownlint-cli2 && node scripts/links.mjs",
+		"seo": "node scripts/seo.mjs",
 		"specs": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict",
 		"verify": "npm run check && npm test && npm run specs",
 		"prepare": "husky"
@@ -39,6 +41,7 @@
 		"blacksmith-organization-system": "^1.15.9",
 		"husky": "^9.1.7",
 		"jsr": "^0.16.1",
+		"markdownlint-cli2": "^0.25.0",
 		"skills": "^1.12.2",
 		"vite": "^8.1.4",
 		"vitest": "^5.1.2"

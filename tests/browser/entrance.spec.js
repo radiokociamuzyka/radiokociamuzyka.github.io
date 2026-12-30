@@ -1,5 +1,5 @@
 // The scenarios of openspec's entrance.
-import { expect, fitsTheScreen, phone, read, test } from "./page";
+import { expect, fitsTheScreen, openMenu, phone, read, test } from "./page";
 
 test.use({ met: false });
 
@@ -53,6 +53,7 @@ test("no card when the browser keeps nothing", async ({ page }) => {
 		}),
 	);
 	await page.goto("/");
+	await openMenu(page);
 	await expect(page.locator(".theme-switch:visible")).toBeVisible();
 	await expect(card(page)).toBeHidden();
 });
