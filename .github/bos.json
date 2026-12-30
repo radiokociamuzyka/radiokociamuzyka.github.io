@@ -1,0 +1,46 @@
+{
+	"loop": {
+		"stations": [
+			"main",
+			"development",
+			"revision",
+			"testing",
+			"releasing",
+			"rejection"
+		],
+		"directions": {
+			"main": ["development"],
+			"development": ["revision", "rejection"],
+			"revision": ["testing", "rejection"],
+			"testing": ["releasing", "rejection"],
+			"releasing": ["main", "rejection"],
+			"rejection": ["development"]
+		},
+		"contributors": {
+			"pattern": "dev/*",
+			"into": "development"
+		},
+		"feeders": [],
+		"autocreate": true,
+		"automerge": {
+			"main": false,
+			"development": false,
+			"revision": false,
+			"testing": false,
+			"releasing": false,
+			"rejection": false
+		},
+		"release": "main"
+	},
+	"versioning": {
+		"bumps": {
+			"revision": "minor",
+			"main": "patch"
+		},
+		"tagPrefix": "v",
+		"commits": {
+			"branches": ["dev/*"],
+			"bump": "patch"
+		}
+	}
+}

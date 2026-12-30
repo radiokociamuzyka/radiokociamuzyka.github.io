@@ -1,13 +1,62 @@
 ---
-// import astroLogo from '../assets/astro.svg';
-// import background from '../assets/background.svg';
-import { Octokit } from "@octokit/core";
+// The front page: hero, figures and panel of FRONTEND-www.sms.ngo, filled by gitrecon's watcher.
+import { github } from "../lib/github";
+import { eventsOfLast, repositories } from "../lib/organization";
+import Figures from "./Figures.astro";
+import Repositories from "./Repositories.astro";
 
-const octokit = new Octokit({});
-const ghZen = await octokit.request("GET /zen");
+const [{ data: organization }, { data: zen }, repos, events] =
+	await Promise.all([
+		github.request("GET /orgs/{org}", { org: "radiokociamuzyka" }),
+		github.request("GET /zen"),
+		repositories(),
+		eventsOfLast(30),
+	]);
+const forks = repos.filter(({ fork }) => fork).length;
 ---
-<div>
 
-	{ghZen.data}
-	
-</div>
+<main>
+	<header class="hero is-medium">
+		<div class="hero-body">
+			<h1 class="title is-1">{organization.name ?? "Radio Kocia Muzyka"}</h1>
+			{organization.description && <p class="subtitle is-4">{organization.description}</p>}
+			<blockquote cite="https://api.github.com/zen">{zen}</blockquote>
+		</div>
+	</header>
+	<div class="container">
+		<Figures
+			figures={[
+				["Repositories", repos.length],
+				["Own work", repos.length - forks],
+				["Forks", forks],
+				["Events in 30 days", events],
+			]}
+		/>
+		<Repositories repos={repos} />
+	</div>
+</main>
+
+<style>
+	.container {
+		padding: 0 1rem 4rem;
+	}
+
+	/* the cat stands in the middle: beside it on a wide screen, legible over it on a narrow one */
+	.hero-body > * {
+		max-width: 24rem;
+		text-shadow: 0 0 0.5rem var(--bulma-scheme-main), 0 0 0.25rem var(--bulma-scheme-main);
+	}
+
+	@media (max-width: 1023px) {
+		.hero-body > :not(h1) {
+			width: fit-content;
+			padding: 0.5rem 0.75rem;
+			background: color-mix(in srgb, var(--bulma-scheme-main) 75%, transparent);
+			border-radius: var(--bulma-radius);
+		}
+	}
+
+	blockquote {
+		font-style: italic;
+	}
+</style>

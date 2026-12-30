@@ -22,3 +22,16 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# written by task devlog:state
+docs/devlog/STATE.md
+
+# Claude Code's settings of one machine
+.claude/settings.local.json
+
+__pycache__/
+
+# media live in the bucket, git keeps their index
+resources/media/*
+!resources/media/.index.json
+!resources/media/README.md

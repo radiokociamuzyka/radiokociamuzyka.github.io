@@ -1,10 +1,13 @@
 ---
 import "../assets/main.css";
-import { Octokit } from "@octokit/core";
+import CatBackground from "../components/CatBackground.astro";
+import Footer from "../components/Footer.astro";
 import Topnavs from "../components/topnavs.astro";
-const octokit = new Octokit({});
+import { github } from "../lib/github";
 
-const orgInfo = await octokit.request("GET /orgs/{org}", {
+const { ascii = false } = Astro.props as { ascii?: boolean };
+
+const orgInfo = await github.request("GET /orgs/{org}", {
 	org: "radiokociamuzyka",
 });
 ---
@@ -18,9 +21,17 @@ const orgInfo = await octokit.request("GET /orgs/{org}", {
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={orgInfo.data.description} />
 		<title>Radio Kocia Muzyka on GitHub</title>
+		<script is:inline>
+			// the theme chosen last, before anything is painted (ThemeSwitch.astro)
+			try {
+				if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+			} catch {}
+		</script>
 	</head>
 	<body>
+		<CatBackground ascii={ascii} />
 		<Topnavs></Topnavs>
 		<slot />
+		<Footer />
 	</body>
 </html>
