@@ -4,6 +4,7 @@ Questions for the owner, `## Q<n>. <title>`, each with a *Lean:* (what the
 agent would pick). Answer in [ORDERS.md](ORDERS.md) or in the chat.
 
 Q1 was answered (changelog phase 0), Q2-Q3 (changelog phase 2).
+Q4 and Q5 wait, on Sett's word (2026-12-30).
 
 ## Q4. What does the members' share hold, and who is a member?
 

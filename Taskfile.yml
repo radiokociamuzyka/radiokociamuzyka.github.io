@@ -19,6 +19,7 @@ tasks:
 
   dev:
     desc: the site with live reload, http://localhost:4321
+    dotenv: [".env"]
     cmds:
       - npm run dev
 
@@ -39,6 +40,7 @@ tasks:
 
   build:
     desc: the static site into dist/ (reads the GitHub API, needs network)
+    dotenv: [".env"]
     cmds:
       - npm run build
 
@@ -51,6 +53,24 @@ tasks:
     desc: 'the devlog on GitHub - milestones of ROADMAP, an issue per phase, Q<n>, PP<n>, RR<n>, the board (-- --dry prints, -- --no-board skips the board)'
     cmds:
       - python3 scripts/github/devlog.py {{.CLI_ARGS}}
+
+  specs:
+    desc: the OpenSpec changes and specs checked strictly, then the open changes listed
+    cmds:
+      - npm run specs
+      - npx --no -- openspec list
+
+  media:verify:
+    desc: the public media against resources/media/.index.json, no login needed
+    cmds:
+      - python3 scripts/media.py verify
+
+  # NOTE: writes to Sett's bucket with Sett's credentials; not run by an agent unasked
+  media:upload:
+    desc: what the media container lacks uploaded, then verified (HF_TOKEN from the environment or the forge's .env, or a Hugging Face login)
+    dotenv: [".env", "../../.env"]
+    cmds:
+      - uv run --script scripts/media.py upload
 
   flow:
     desc: the craft loop of .github/bos.json, explained

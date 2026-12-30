@@ -1,10 +1,13 @@
 ---
+import { media } from "../lib/media";
+
 // The cat behind the page. The page is complete without it: the model (3 MB) and three.js
 // come after everything else, and not at all when the visitor saves data or has no WebGL.
-const model = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cyberkitty.glb`;
+const model = media("cat");
+const { ascii = false } = Astro.props as { ascii?: boolean };
 ---
 
-<div id="cat" data-model={model} aria-hidden="true"></div>
+<div id="cat" data-model={model} data-ascii={ascii ? "" : undefined} aria-hidden="true"></div>
 
 <style>
 	#cat {
@@ -29,7 +32,7 @@ const model = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cyberkitty.glb`;
 		const model = cat.dataset.model;
 		const show = () =>
 			import("../lib/cat")
-				.then(({ showCat }) => showCat(cat, model))
+				.then(({ showCat }) => showCat(cat, model, cat.dataset.ascii !== undefined))
 				.catch((error) => {
 					cat.replaceChildren();
 					console.warn("the cat did not come:", error);

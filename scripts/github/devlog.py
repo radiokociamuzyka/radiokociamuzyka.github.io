@@ -327,7 +327,7 @@ def main():
     plan, complete, issues = wanted()
     ensure_labels()
     numbers_of = sync_milestones(plan, complete)
-    have = existing_issues() if not DRY else {}
+    have = existing_issues()
     cards: list[tuple[dict, str]] = []
     for one in issues:
         issue = sync_issue(

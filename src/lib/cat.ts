@@ -2,6 +2,7 @@
 import {
 	ACESFilmicToneMapping,
 	AmbientLight,
+	Color,
 	DirectionalLight,
 	Group,
 	PerspectiveCamera,
@@ -11,6 +12,7 @@ import {
 	Timer,
 	WebGLRenderer,
 } from "three";
+import { AsciiEffect } from "three/addons/effects/AsciiEffect.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -20,14 +22,18 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { RGBShiftShader } from "three/addons/shaders/RGBShiftShader.js";
 import { approach, poseAt } from "./poses";
 
-export async function showCat(container: HTMLElement, modelUrl: string) {
+// `ascii`: drawn in letters and bouncing, from 3d-model-display/main.js of FRONTEND-www.sms.ngo
+export async function showCat(
+	container: HTMLElement,
+	modelUrl: string,
+	ascii = false,
+) {
 	// first the model: when it does not come, the page stays as it is
 	const { scene: model } = await new GLTFLoader().loadAsync(modelUrl);
 
 	const renderer = new WebGLRenderer({ antialias: true, alpha: true });
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 	renderer.toneMapping = ACESFilmicToneMapping;
-	container.append(renderer.domElement);
 
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(75, 1, 0.1, 100);
@@ -50,12 +56,10 @@ export async function showCat(container: HTMLElement, modelUrl: string) {
 	stand.add(model);
 	scene.add(stand);
 
-	const composer = new EffectComposer(renderer);
-	composer.addPass(new RenderPass(scene, camera));
-	const shift = new ShaderPass(RGBShiftShader);
-	shift.uniforms.amount.value = 0.002;
-	composer.addPass(shift);
-	composer.addPass(new OutputPass());
+	const { element, setSize, draw } = ascii
+		? letters(renderer, scene, camera)
+		: colours(renderer, scene, camera);
+	container.append(element);
 
 	const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 	const timer = new Timer();
@@ -73,19 +77,25 @@ export async function showCat(container: HTMLElement, modelUrl: string) {
 		stand.position.z += (position[2] - stand.position.z) * part;
 	};
 
-	const frame = (time?: number) => {
+	let drawn = 0;
+	const frame = (time = 0) => {
+		// every picture in letters rewrites a page of text: 20 a second are enough
+		if (ascii && time - drawn < 50) return;
+		drawn = time;
 		timer.update(time);
 		const delta = timer.getDelta();
 		moveStand(approach(delta));
 		model.rotation.y += 0.06 * delta;
-		model.position.y = Math.sin(timer.getElapsed() * 0.5) * 0.05;
-		composer.render(delta);
+		model.position.y = ascii
+			? Math.abs(Math.sin(timer.getElapsed() * 2)) * 0.5
+			: Math.sin(timer.getElapsed() * 0.5) * 0.05;
+		draw();
 	};
 
 	// one picture instead of a film, for those who asked their system for less motion
 	const picture = () => {
 		moveStand(1);
-		composer.render();
+		draw();
 	};
 
 	const resize = () => {
@@ -93,7 +103,7 @@ export async function showCat(container: HTMLElement, modelUrl: string) {
 		camera.aspect = width / height;
 		camera.updateProjectionMatrix();
 		renderer.setSize(width, height);
-		composer.setSize(width, height);
+		setSize(width, height);
 		if (still.matches) picture();
 	};
 
@@ -107,4 +117,36 @@ export async function showCat(container: HTMLElement, modelUrl: string) {
 	resize();
 	start();
 	container.dataset.ready = "";
+}
+
+function colours(
+	renderer: WebGLRenderer,
+	scene: Scene,
+	camera: PerspectiveCamera,
+) {
+	const composer = new EffectComposer(renderer);
+	composer.addPass(new RenderPass(scene, camera));
+	const shift = new ShaderPass(RGBShiftShader);
+	shift.uniforms.amount.value = 0.002;
+	composer.addPass(shift);
+	composer.addPass(new OutputPass());
+	return {
+		element: renderer.domElement,
+		setSize: (width: number, height: number) => composer.setSize(width, height),
+		draw: () => composer.render(),
+	};
+}
+
+function letters(
+	renderer: WebGLRenderer,
+	scene: Scene,
+	camera: PerspectiveCamera,
+) {
+	scene.background = new Color(0x000000);
+	const effect = new AsciiEffect(renderer, " .:-+*=%@#", { invert: true });
+	return {
+		element: effect.domElement,
+		setSize: (width: number, height: number) => effect.setSize(width, height),
+		draw: () => effect.render(scene, camera),
+	};
 }
